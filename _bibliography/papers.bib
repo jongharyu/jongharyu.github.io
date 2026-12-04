@@ -44,8 +44,8 @@
 
 % SIGNAL/IMAGE PROCESSING
 %% CONFERENCE PROCEEDINGS
-@STRING{icip="Proc. {IEEE} Int. Conf. Image Proc. (ICIP)"}
-@STRING{icassp="Proc. IEEE Int. Conf. Acoust. Speech Signal Process. (ICASSP)"}
+@STRING{icip="ICIP"} % Proc. {IEEE} Int. Conf. Image Proc. (ICIP)
+@STRING{icassp="ICASSP"} % Proc. IEEE Int. Conf. Acoust. Speech Signal Process. (ICASSP)
 %% JOURNAL
 @STRING{tip="{IEEE} Trans. Image Proc. (TIP)"}
 @STRING{tsp="{IEEE} Trans. Signal Process. (TSP)"}
@@ -290,6 +290,7 @@ This result can be viewed as an extension of the seminal work of Cover and Orden
 }
 
 @phdthesis{Ryu2022,
+  keywords={information-theory,statistics,representation-learning,sequential-decision-making},
   abbr={PhD thesis},
   title={From Information Theory to Machine Learning Algorithms: A Few Vignettes},
   author={Ryu, Jongha Jon},
@@ -426,6 +427,11 @@ We demonstrate the effectiveness of the proposed optimization framework for use 
   pdf={icml2025b.pdf},
   preview={icml2025b.png},
   selected={true},
+  html={https://proceedings.mlr.press/v267/ryu25a.html},
+  volume={267},
+  pages={52444--52474},
+  publisher={PMLR},
+  series={Proceedings of Machine Learning Research},
 }
 
 @inproceedings{Jayashankar--Ryu--Wornell2025,
@@ -450,6 +456,11 @@ We demonstrate the effectiveness of the proposed optimization framework for use 
   preview={icml2025a.png},
   code={https://github.com/tkj516/score-of-mixture-training},
   selected={true},
+  html={https://proceedings.mlr.press/v267/jayashankar25a.html},
+  volume={267},
+  pages={27021--27049},
+  publisher={PMLR},
+  series={Proceedings of Machine Learning Research},
 }
 
 @inproceedings{Ryu--Kwon--Koppe--Jun2025,
@@ -471,6 +482,11 @@ We demonstrate the effectiveness of the proposed optimization framework for use 
   preview={colt2025.png},
   code={https://github.com/jongharyu/confidence-sequence-via-gambling},
   selected={true},
+  html={https://proceedings.mlr.press/v291/ryu25a.html},
+  volume={291},
+  pages={5015--5053},
+  publisher={PMLR},
+  series={Proceedings of Machine Learning Research},
 }
 
 @inproceedings{Jeong--Ryu--Yun--Wornell2025,
@@ -532,6 +548,11 @@ We demonstrate the effectiveness of the proposed optimization framework for use 
   preview={infonce.png},
   html={https://openreview.net/forum?id=JodkBXWgbA},
   selected={true},
+  pdf={https://proceedings.iclr.cc/paper_files/paper/2026/file/304e0ae755d5d7e9016e3d05700c35b2-Paper-Conference.pdf},
+  code={https://github.com/jongharyu/infonce-anchor},
+  archivePrefix={arXiv},
+  eprint={2510.25983},
+  primaryClass={cs.LG},
 }
 
 @inproceedings{Erol--Evren--Ozel--Morgan--Ryu--Zheng2026,
@@ -550,6 +571,12 @@ We demonstrate the effectiveness of the proposed optimization framework for use 
   code={https://github.com/hsme98/weince},
   abstract={InfoNCE is the standard contrastive learning objective, but its softmax form is not only a computational convenience: it also encodes a statistical assumption about how the top-scoring example is selected. Using extreme value theory, we show that this assumption is often misaligned with the normalized embedding setting used in modern contrastive learning. Motivated by this mismatch, we propose WEINCE, a simple modification of InfoNCE that uses anchor-wise online batch statistics to blend the usual softmax logits with an endpoint shortfall correction, adding no trainable parameters. Across five vision benchmarks, WEINCE yields consistent improvements in frozen-feature evaluation. These results show that a more faithful statistical treatment of hard negatives can improve contrastive objectives.},
   tldr={We use extreme value theory to motivate WEINCE, a correction to InfoNCE that improves contrastive representation learning with normalized embeddings without adding trainable parameters.},
+  html={https://proceedings.mlr.press/v306/erol26a.html},
+  volume={306},
+  pages={28187--28211},
+  publisher={PMLR},
+  series={Proceedings of Machine Learning Research},
+  pdf={https://raw.githubusercontent.com/mlresearch/v306/main/assets/erol26a/erol26a.pdf},
 }
 
 @inproceedings{Shen--Zha--He--Hong--Ouyang--Ryu--Sattigeri--Diggavi--Wornell2026,
@@ -568,10 +595,11 @@ We demonstrate the effectiveness of the proposed optimization framework for use 
   arxiv={2604.04373},
   abstract={There is growing interest in improving LLMs without updating model parameters. One well-established direction is test-time scaling, where increased inference-time computation (e.g., longer reasoning, sampling, or search) is used to improve performance. However, for complex reasoning and agentic tasks, naively scaling test-time compute can substantially increase cost and still lead to wasted budget on suboptimal exploration. In this paper, we explore context as a complementary scaling axis for improving LLM performance, and systematically study how to construct better inputs that guide reasoning through experience. We show that effective context construction critically depends on decocted experience. We present a detailed analysis of experience-augmented agents, studying how to derive context from experience, how performance scales with accumulated experience, what characterizes good context, and which data structures best support context construction. We identify decocted experience as a key mechanism for effective context construction: extracting essence from experience, organizing it coherently, and retrieving salient information to build effective context. We validate our findings across reasoning and agentic tasks, including math reasoning, web browsing, and software engineering.},
   tldr={We show how extracting, organizing, and retrieving useful experience improves context for LLM agents across math reasoning, web browsing, and software engineering.},
+  pdf={https://arxiv.org/pdf/2604.04373},
 }
 
 @inproceedings{Jeong--Ryu--Yun--Wornell2026,
-  keywords={operator-learning,quantum-chemistry},
+  keywords={operator-learning,deep-learning,quantum-chemistry},
   abbr={NeurIPS},
   title={Variational Monte Carlo for Quantum Excited States via Nested Low-Rank Approximation},
   author={Jeong*, Minchan and Ryu*, J. Jon and Yun, Se-Young and Wornell, Gregory W.},
@@ -581,18 +609,31 @@ We demonstrate the effectiveness of the proposed optimization framework for use 
   author+an={1=equal;2=equal;2=highlight},
   selected={true},
   note={To appear.},
+  archivePrefix={arXiv},
+  eprint={2611.21434},
+  arxiv={2611.21434},
+  primaryClass={cs.LG},
+  pdf={https://arxiv.org/pdf/2611.21434},
+  html={https://neurips.cc/virtual/2026/poster/152810},
+  code={https://github.com/MinchanJeong/NestedLoRA-VMC},
+  poster={neurips2026-nestedlora-vmc-poster.pdf},
+  abstract={The electronic Schrödinger equation encodes a molecule's electronic structure and quantum properties, but solving it scales exponentially with the number of electrons. Solving this equation with neural-network variational Monte Carlo (VMC) has reached chemical accuracy on the ground state of small molecules; extending this success to excited states is constrained by two existing paradigms. Penalty-based methods need $K$ Laplacians per step but require tuning the overlap-penalty weights against the energy gaps they aim to compute. Natural excited states VMC (NES-VMC) is penalty-free, but it combines the $K$ ansatzes into one determinant, whose local energy requires $K^2$ Laplacians per step. We resolve this trade-off via low-rank approximation (LoRA) reparameterization of the rank-$K$ variational objective. The reparameterized objective admits a VMC-compatible stochastic gradient estimator via MCMC sampling from the per-state Born densities, and a sequential nesting scheme recovers the lowest $K$ eigenstates in eigenvalue order. The resulting algorithm, NestedLoRA-VMC, inherits a global optimality guarantee from the LoRA principle. On the first-row atoms Li through Ne at $K=10$, its accuracy is comparable to that of NES-VMC and of a state-of-the-art penalty-based method.},
+  tldr={We adapt nested low-rank approximation to neural variational Monte Carlo to learn ordered low-energy quantum states, avoiding overlap-penalty tuning and reducing the per-step cost compared with NES-VMC.},
 }
 
 @inproceedings{Yun--Yoon--Baek--Song--Ryu--Jun2026,
   keywords={reinforcement-learning,sequential-decision-making},
   abbr={NeurIPS},
   title={Beyond Clipping: Signed Logarithmic Smoothing for Policy Optimization},
-  author={Yun, Jihun and Yoon, Sungjoon and Baek, Beomhan and Song, Minhak and Ryu, J. Jon and Jun, Kwang-Sung},
+  author={Yun*, Jihun and Yoon*, Sungjoon and Baek, Beomhan and Song, Minhak and Ryu, J. Jon and Jun, Kwang-Sung},
   year={2026},
   month=dec,
   booktitle=neurips,
-  author+an={5=highlight},
+  author+an={1=equal;2=equal;5=highlight},
   note={To appear.},
+  html={https://neurips.cc/virtual/2026/poster/153088},
+  abstract={Policy optimization algorithms that use rollouts often optimize $\rho A$ where $\rho$ is the importance ratio from the current policy to the rollout policy and $A$ is an advantage estimate. Widely-used algorithms such as PPO and GRPO apply clipping to the ratio $\rho$ as a way to smooth it out, which, depending on $\rho$, zeros out the gradient. Trading off bias and variance, clipping helps optimization. However, *is clipping the best we can do?* In this paper, we propose an alternative smoothing operator called signed logarithmic smoothing (Signed LS), $\psi_\beta(z) = \mathrm{sgn}(z)\cdot\beta^{-1}\log(1+\beta|z|)$ and apply it to the ratio times the advantage $\rho A$ rather than the ratio $\rho$ alone. Building on Signed LS, we introduce KRAFT, a GRPO-style objective that replaces clipping with Signed LS. In an off-policy contextual bandit model, we establish theoretical results characterizing high-probability approximation error bounds of smoothing operators. Our analysis shows that, depending on the smoothing level, clipping and Signed LS show different tradeoffs. In particular, with best tuning parameters, we show that Signed LS achieves a better bound than clipping. In contextual bandit experiments, KRAFT outperforms clipping baselines and shows lower hyperparameter sensitivity. We also validate our approach by fine-tuning three LLMs for mathematical reasoning. KRAFT matches or exceeds GRPO's average benchmark accuracy, with comparable or lower reference KL and higher policy entropy at the end of training.},
+  tldr={We replace clipping in policy optimization with signed logarithmic smoothing, analyze its approximation error, and test it on contextual bandits and LLM fine-tuning.},
 }
 
 @inproceedings{Erol--Ryu--Zheng2026,
@@ -603,6 +644,11 @@ We demonstrate the effectiveness of the proposed optimization framework for use 
   year={2026},
   booktitle=itw,
   author+an={2=highlight},
+  month=nov,
+  html={https://whova.com/embedded/session/mBGPDFyFE%40A5mBkRoBaHnsPTJetXaHcHDGPzdCI6jY0%3D/5551376/?widget=primary},
+  paper_label={Conference page},
+  abstract={InfoNCE is usually explained through mutual information, but with finitely many negatives its lower bound saturates and does not answer a more basic question: which information-theoretic problem does InfoNCE actually solve? We show that the answer is a rate-distortion problem that keeps the output distribution fixed. The score learned by InfoNCE acts as a distortion measure, and the process generating positive pairs is the unique optimal channel for the resulting compression problem. When both views are produced by the same augmentation process, this becomes marginal-preserving rate-distortion. Experiments recover arbitrary positive-pair channels, reveal a coarse-to-fine compression hierarchy in Markov dynamics, and show on CIFAR-100 that the learned distortion preserves semantic information more efficiently than pixel distance or an untrained encoder.},
+  tldr={We give a rate-distortion interpretation of InfoNCE: the learned score defines the distortion, and the positive-pair channel is optimal under a fixed output distribution.},
 }
 
 % preprints
@@ -667,6 +713,7 @@ The utility of the proposed approach is demonstrated through experiments for joi
 
 # unpublished technical reports
 @report{Jayashankar--Ryu--Xu--Wornell2024,
+  publication_status={preprint},
   keywords={probabilistic-modeling,deep-learning,divergence-matching},
   abbr={Tech. Report},
   title={Lifted Residual Score Estimation},
@@ -710,3 +757,4 @@ We empirically demonstrate that the combination of the two ideas called \emph{li
   abstract={Recommender systems aim to find an accurate and efficient mapping from historic data of user-preferred items to a new item that is to be liked by a user. Towards this goal, energy-based sequence generative adversarial nets (EB-SeqGANs) are adopted for recommendation by learning a generative model for the time series of user-preferred items. By recasting the energy function as the feature function, the proposed EB-SeqGANs is interpreted as an instance of maximum-entropy imitation learning.},
   tldr={We reinterpret EB-SeqGANs for recommendation as maximum-entropy imitation learning by viewing the energy function as a feature function.},
 }
+

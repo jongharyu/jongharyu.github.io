@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 210" width="380" height="210" role="img" aria-labelledby="title desc">
+  <title id="title">Excitation energies of neon</title>
+  <desc id="desc">Computed energies for states two through ten closely track experimental reference energies from NIST. The first six excitations lie near 16.7 and 16.8 electron volts, and the last three near 18.5 and 18.6. Data from Table 9 of Jeong et al., arXiv:2611.21434.</desc>
+  <metadata>Jeong, Ryu, Yun and Wornell, arXiv:2611.21434, Table 9 (Ne, seed 2). Values are relative to the ground state in electron volts. NIST values are spectroscopic term centroids.</metadata>
+  <style>
+    svg { font-family: system-ui, -apple-system, sans-serif; }
+    .ink { fill: #242b32; } .text { fill: #44515d; } .rule { stroke: #d2d8db; } .nist { stroke: #586471; } .calc { fill: #285fa4; }
+    @media (prefers-color-scheme: dark) {
+      .ink { fill: #e6ebef; } .text { fill: #bbc5ce; } .rule { stroke: #495461; } .nist { stroke: #aab5c1; } .calc { fill: #8fb9ee; }
+    }
+  </style>
+  <text class="ink" x="3" y="16" font-size="13" font-weight="600">Excitation energy (eV)</text>
+  <circle class="calc" cx="217" cy="12" r="3.2"/>
+  <text class="text" x="226" y="16" font-size="12">Computed</text>
+  <path class="nist" d="M302 12h16" stroke-width="2"/>
+  <text class="text" x="324" y="16" font-size="12">NIST</text>
+  <path class="rule" d="M37 162.00H370" stroke-width=".7"/>
+  <text class="text" x="30" y="166.00" font-size="11.5" text-anchor="end">16.5</text>
+  <path class="rule" d="M37 136.00H370" stroke-width=".7"/>
+  <text class="text" x="30" y="140.00" font-size="11.5" text-anchor="end">17.0</text>
+  <path class="rule" d="M37 110.00H370" stroke-width=".7"/>
+  <text class="text" x="30" y="114.00" font-size="11.5" text-anchor="end">17.5</text>
+  <path class="rule" d="M37 84.00H370" stroke-width=".7"/>
+  <text class="text" x="30" y="88.00" font-size="11.5" text-anchor="end">18.0</text>
+  <path class="rule" d="M37 58.00H370" stroke-width=".7"/>
+  <text class="text" x="30" y="62.00" font-size="11.5" text-anchor="end">18.5</text>
+  <g><title>State 2. Computed 16.664 eV. NIST 16.638 eV.</title>
+    <path class="nist" d="M39 154.80h24" stroke-width="2"/>
+    <circle class="calc" cx="51" cy="153.46" r="3.5"/>
+    <text class="text" x="51" y="182" text-anchor="middle" font-size="12">2</text></g>
+  <g><title>State 3. Computed 16.668 eV. NIST 16.638 eV.</title>
+    <path class="nist" d="M77 154.80h24" stroke-width="2"/>
+    <circle class="calc" cx="89" cy="153.27" r="3.5"/>
+    <text class="text" x="89" y="182" text-anchor="middle" font-size="12">3</text></g>
+  <g><title>State 4. Computed 16.676 eV. NIST 16.638 eV.</title>
+    <path class="nist" d="M115 154.80h24" stroke-width="2"/>
+    <circle class="calc" cx="127" cy="152.85" r="3.5"/>
+    <text class="text" x="127" y="182" text-anchor="middle" font-size="12">4</text></g>
+  <g><title>State 5. Computed 16.843 eV. NIST 16.815 eV.</title>
+    <path class="nist" d="M153 145.62h24" stroke-width="2"/>
+    <circle class="calc" cx="165" cy="144.15" r="3.5"/>
+    <text class="text" x="165" y="182" text-anchor="middle" font-size="12">5</text></g>
+  <g><title>State 6. Computed 16.846 eV. NIST 16.815 eV.</title>
+    <path class="nist" d="M191 145.62h24" stroke-width="2"/>
+    <circle class="calc" cx="203" cy="143.99" r="3.5"/>
+    <text class="text" x="203" y="182" text-anchor="middle" font-size="12">6</text></g>
+  <g><title>State 7. Computed 16.849 eV. NIST 16.815 eV.</title>
+    <path class="nist" d="M229 145.62h24" stroke-width="2"/>
+    <circle class="calc" cx="241" cy="143.84" r="3.5"/>
+    <text class="text" x="241" y="182" text-anchor="middle" font-size="12">7</text></g>
+  <g><title>State 8. Computed 18.418 eV. NIST 18.464 eV.</title>
+    <path class="nist" d="M267 59.87h24" stroke-width="2"/>
+    <circle class="calc" cx="279" cy="62.28" r="3.5"/>
+    <text class="text" x="279" y="182" text-anchor="middle" font-size="12">8</text></g>
+  <g><title>State 9. Computed 18.611 eV. NIST 18.564 eV.</title>
+    <path class="nist" d="M305 54.69h24" stroke-width="2"/>
+    <circle class="calc" cx="317" cy="52.20" r="3.5"/>
+    <text class="text" x="317" y="182" text-anchor="middle" font-size="12">9</text></g>
+  <g><title>State 10. Computed 18.626 eV. NIST 18.628 eV.</title>
+    <path class="nist" d="M343 51.35h24" stroke-width="2"/>
+    <circle class="calc" cx="355" cy="51.42" r="3.5"/>
+    <text class="text" x="355" y="182" text-anchor="middle" font-size="12">10</text></g>
+  <text class="ink" x="205" y="204" text-anchor="middle" font-size="13">State index</text>
+</svg>
