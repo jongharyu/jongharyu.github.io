@@ -1,0 +1,173 @@
+---
+---
+{% comment %}
+  A compact bibliography for the publications page only. All content continues
+  to come from papers.bib; other bibliography instances retain the bib layout.
+{% endcomment %}
+
+{% assign pdf_url = '' %}
+{% if entry.pdf %}
+  {% if entry.pdf contains '://' %}
+    {% assign pdf_url = entry.pdf %}
+  {% else %}
+    {% assign pdf_url = entry.pdf | prepend: '/assets/pdf/' | relative_url %}
+  {% endif %}
+{% endif %}
+{% assign arxiv_url = '' %}
+{% if entry.arxiv %}
+  {% assign arxiv_url = entry.arxiv | prepend: 'https://arxiv.org/abs/' %}
+{% endif %}
+{% assign html_url = '' %}
+{% if entry.html %}
+  {% if entry.html contains '://' %}
+    {% assign html_url = entry.html %}
+  {% else %}
+    {% assign html_url = entry.html | prepend: '/assets/html/' | relative_url %}
+  {% endif %}
+{% endif %}
+{% assign doi_url = '' %}
+{% if entry.doi %}
+  {% assign doi_url = entry.doi | prepend: 'https://doi.org/' %}
+{% endif %}
+{% assign paper_url = '' %}
+{% if pdf_url != '' %}
+  {% assign paper_url = pdf_url %}
+{% elsif arxiv_url != '' %}
+  {% assign paper_url = arxiv_url %}
+{% elsif html_url != '' %}
+  {% assign paper_url = html_url %}
+{% elsif doi_url != '' %}
+  {% assign paper_url = doi_url %}
+{% elsif entry.url %}
+  {% assign paper_url = entry.url %}
+{% endif %}
+
+{% assign venue = entry.booktitle | default: entry.journal | default: entry.abbr %}
+{% if entry.type == 'phdthesis' or entry.type == 'mastersthesis' or entry.type == 'thesis' %}
+  {% capture venue %}{{ entry.abbr | default: 'Thesis' }}{% if entry.school %}, {{ entry.school }}{% endif %}{% endcapture %}
+{% elsif entry.type == 'misc' or entry.type == 'unpublished' %}
+  {% assign venue = 'Preprint' %}
+{% elsif entry.type == 'report' and entry.abbr == 'arXiv' %}
+  {% assign venue = 'Preprint' %}
+{% elsif venue == nil or venue == '' %}
+  {% assign venue = site.scholar.type_names[entry.type] | default: entry.type %}
+{% endif %}
+{% assign publication_status = entry.publication_status | default: 'other' %}
+{% unless entry.publication_status %}
+  {% if venue == 'Preprint' %}
+    {% assign publication_status = 'preprint' %}
+  {% elsif entry.type == 'article' or entry.type == 'inproceedings' %}
+    {% assign publication_status = 'published' %}
+  {% endif %}
+{% endunless %}
+{% capture search_text %}{{ entry.title }} {% for author in entry.author_array %}{{ author.first }} {{ author.last }} {% endfor %}{{ venue }} {{ entry.abbr }} {{ entry.year }} {{ entry.keywords }} {% if entry.keywords contains 'operator-learning' %}spectral learning spectral-learning{% endif %}{% endcapture %}
+{% assign has_details = false %}
+{% if entry.tldr or entry.abstract or entry.note or entry.additional_info or entry.annotation or entry.supp or entry.poster or entry.slides or entry.video or entry.blog or entry.website %}
+  {% assign has_details = true %}
+{% endif %}
+{% if entry.award and entry.award_name %}{% assign has_details = true %}{% endif %}
+{% if arxiv_url != '' and arxiv_url != paper_url %}{% assign has_details = true %}{% endif %}
+{% if html_url != '' and html_url != paper_url %}{% assign has_details = true %}{% endif %}
+{% if doi_url != '' and doi_url != paper_url %}{% assign has_details = true %}{% endif %}
+{% if entry.url and entry.url != paper_url %}{% assign has_details = true %}{% endif %}
+
+<article class="publication-entry" id="{{ entry.key }}" data-publication-status="{{ publication_status | escape }}" data-selected="{{ entry.selected | default: false }}" data-keywords="{{ entry.keywords | default: '' | escape }}" data-search="{{ search_text | strip_html | normalize_whitespace | escape }}">
+  <h3 class="publication-title">
+    <button class="publication-title-toggle" type="button" id="publication-title-{{ entry.key }}" aria-expanded="false" aria-controls="publication-panel-{{ entry.key }}">{{ entry.title }}</button>
+  </h3>
+  <div class="publication-authors">
+    {%- for author in entry.author_array -%}
+      {%- assign author_last_name = author.last | strip_html | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
+      {%- assign author_last_html = author.last -%}
+      {%- unless author.last contains '<sup>' -%}
+        {%- assign author_last_html = author.last | regex_replace: '([*∗†‡§¶‖&^]+)', '<sup>\1</sup>' -%}
+      {%- endunless -%}
+      {%- assign author_is_self = false -%}
+      {%- if site.scholar.last_name contains author_last_name -%}
+        {%- if site.scholar.first_name contains author.first -%}
+          {%- assign author_is_self = true -%}
+        {%- endif -%}
+      {%- endif -%}
+      {%- assign coauthor_url = nil -%}
+      {%- assign clean_last_name = author_last_name | downcase | remove_accents -%}
+      {%- if site.data.coauthors[clean_last_name] -%}
+        {%- for coauthor in site.data.coauthors[clean_last_name] -%}
+          {%- if coauthor.firstname contains author.first -%}
+            {%- assign coauthor_url = coauthor.url -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+      {%- unless forloop.first -%}
+        {%- if forloop.last %} and {% else %}, {% endif -%}
+      {%- endunless -%}
+      {%- if author_is_self -%}
+        <strong>{{ author.first }} {{ author_last_html }}</strong>
+      {%- elsif coauthor_url -%}
+        <a href="{{ coauthor_url | escape }}">{{ author.first }} {{ author_last_html }}</a>
+      {%- else -%}
+        {{- author.first }} {{ author_last_html -}}
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+  <div class="publication-venue">
+    <span class="publication-venue-name">{{ venue }}</span>{% if entry.year %}, {{ entry.year }}{% endif %}{% if entry.award_name %} <span class="publication-award">· {{ entry.award_name }}</span>{% elsif entry.award %} <span class="publication-award">· {{ entry.award }}</span>{% endif %}
+  </div>
+
+  <div class="publication-panel" id="publication-panel-{{ entry.key }}" hidden>
+    {% capture resource_links %}
+      {% if paper_url != '' %}<a href="{{ paper_url | escape }}">{{ entry.paper_label | default: 'Paper' }}</a>{% endif %}
+      {% if entry.code %}<a href="{{ entry.code | escape }}">Code</a>{% endif %}
+      {% if entry.poster %}
+        {% assign resource_url = entry.poster %}
+        {% unless entry.poster contains '://' %}{% assign resource_url = entry.poster | prepend: '/assets/pdf/' | relative_url %}{% endunless %}
+        <a href="{{ resource_url | escape }}">Poster</a>
+      {% endif %}
+      {% if entry.slides %}
+        {% assign resource_url = entry.slides %}
+        {% unless entry.slides contains '://' %}{% assign resource_url = entry.slides | prepend: '/assets/pdf/' | relative_url %}{% endunless %}
+        <a href="{{ resource_url | escape }}">Slides</a>
+      {% endif %}
+      {% if entry.supp %}
+        {% assign resource_url = entry.supp %}
+        {% unless entry.supp contains '://' %}{% assign resource_url = entry.supp | prepend: '/assets/pdf/' | relative_url %}{% endunless %}
+        <a href="{{ resource_url | escape }}">Supplement</a>
+      {% endif %}
+      {% if pdf_url != '' and pdf_url != paper_url %}<a href="{{ pdf_url | escape }}">PDF</a>{% endif %}
+      {% if arxiv_url != '' and arxiv_url != paper_url %}<a href="{{ arxiv_url | escape }}">arXiv</a>{% endif %}
+      {% if html_url != '' and html_url != paper_url %}<a href="{{ html_url | escape }}">Publisher</a>{% endif %}
+      {% if doi_url != '' and doi_url != paper_url %}<a href="{{ doi_url | escape }}">DOI</a>{% endif %}
+      {% if entry.url and entry.url != paper_url %}<a href="{{ entry.url | escape }}">Publication page</a>{% endif %}
+      {% if entry.video %}<a href="{{ entry.video | escape }}">Video</a>{% endif %}
+      {% if entry.blog %}<a href="{{ entry.blog | escape }}">Blog</a>{% endif %}
+      {% if entry.website %}<a href="{{ entry.website | escape }}">Project</a>{% endif %}
+    {% endcapture %}
+    {% assign resource_links = resource_links | strip %}
+    {% if resource_links != '' %}
+      <div class="publication-resources">{{ resource_links }}</div>
+    {% endif %}
+    {% if entry.tldr %}
+      <div class="publication-tldr">
+        <h4>TL;DR</h4>
+        {{ entry.tldr | markdownify }}
+      </div>
+    {% endif %}
+    {% if entry.abstract %}
+      <div class="publication-abstract">
+        <h4>Abstract</h4>
+        {{ entry.abstract | markdownify }}
+      </div>
+    {% endif %}
+    {% if entry.note or entry.additional_info or entry.annotation or entry.award %}
+      <div class="publication-notes">
+        {% if entry.note %}{{ entry.note | markdownify }}{% endif %}
+        {% if entry.additional_info %}{{ entry.additional_info | markdownify }}{% endif %}
+        {% if entry.annotation %}{{ entry.annotation | markdownify }}{% endif %}
+        {% if entry.award and entry.award_name %}<p>{{ entry.award_name }}: {{ entry.award }}</p>{% endif %}
+      </div>
+    {% endif %}
+    {% unless paper_url != '' or entry.code or has_details %}
+      <p class="publication-empty-details">Paper link and summary are not yet listed.</p>
+    {% endunless %}
+  </div>
+</article>

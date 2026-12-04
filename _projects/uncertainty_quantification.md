@@ -12,7 +12,6 @@ _styles: |
   .uncertainty-section p { margin: 0 0 .9rem; }
   .uncertainty-section figure { margin: 0; }
   .uncertainty-section img { display: block; width: 100%; height: auto; }
-  .uncertainty-section figcaption { margin-top: .6rem; font-size: .9375rem; line-height: 1.45; text-align: left; }
   .uncertainty-topic .figure-key { margin-top: .6rem; font-size: .875rem; line-height: 1.4; }
   .uncertainty-topic .figure-key summary { cursor: pointer; }
   .uncertainty-topic .figure-key img { width: 14rem; max-width: 100%; margin: .5rem 0; }
@@ -35,7 +34,7 @@ _styles: |
     </div>
     <figure>
       <img width="425" height="294" src="{{ '/assets/img/research/edl-belief-matching.png' | relative_url }}" alt="Belief Matching on CIFAR10: test accuracy in blue rises with training sample size, while reported epistemic uncertainty in red stays nearly constant. The right uncertainty axis is logarithmic.">
-      <figcaption>More training data improves accuracy (blue), but the reported epistemic uncertainty (red) remains nearly constant. Belief Matching on CIFAR10. <a href="{{ '/assets/pdf/neurips2024.pdf' | relative_url }}#page=6">Figure 1(a)</a></figcaption>
+      <figcaption class="research-caption">More training data improves accuracy (blue), but the reported epistemic uncertainty (red) remains nearly constant. Belief Matching on CIFAR10. <span class="caption-source"><a href="{{ '/assets/pdf/neurips2024.pdf' | relative_url }}#page=6">Figure 1(a)</a></span></figcaption>
     </figure>
   </div>
 
@@ -47,7 +46,7 @@ _styles: |
     </div>
     <figure>
       <img width="606" height="429" src="{{ '/assets/img/research/gambling-confidence-sequences.png' | relative_url }}" alt="Several gambling-based confidence sequences tighten toward the true mean of 0.5 as the number of observations grows from one to ten thousand.">
-      <figcaption>95% confidence sequences for a mean of 0.5 (black). Results for Beta(10,10) observations, averaged over five runs. <a href="{{ '/assets/pdf/tit2024.pdf' | relative_url }}#page=14">Figure 2(c)</a></figcaption>
+      <figcaption class="research-caption">95% confidence sequences for a mean of 0.5 (black). Results for Beta(10,10) observations, averaged over five runs. <span class="caption-source"><a href="{{ '/assets/pdf/tit2024.pdf' | relative_url }}#page=14">Figure 2(c)</a></span></figcaption>
       <details class="figure-key">
         <summary>Methods shown</summary>
         <img width="330" height="345" src="{{ '/assets/img/research/gambling-confidence-legend.png' | relative_url }}" alt="Legend for UP, PRECiSE-CO96, PRECiSE-A-CO96, LBUP with orders 1 to 3, and HybridUP with orders 1 to 3.">

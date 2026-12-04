@@ -15,7 +15,6 @@ _styles: |
   .operator-section p { margin: 0; }
   .operator-section figure { grid-area: figure; margin: 0; }
   .operator-section figure img { display: block; width: 100%; height: auto; }
-  .operator-section figcaption { margin-top: .6rem; font-size: .9375rem; line-height: 1.45; text-align: left; }
   @media (max-width: 720px) {
     .operator-section { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "primary" "figure" "secondary"; }
     .operator-section figure { width: 100%; max-width: 26rem; }
@@ -33,7 +32,7 @@ _styles: |
     </div>
     <figure>
       <img width="452" height="258" src="{{ '/assets/img/research/hydrogen-modes.svg' | relative_url }}" alt="Learned and analytical wavefunctions for two-dimensional hydrogen, showing a central peak, two lobes, and four lobes.">
-      <figcaption><strong>Two-dimensional hydrogen.</strong> Learned and analytical wavefunctions, aligned within each energy level. <a href="{{ '/assets/pdf/icml2024a.pdf' | relative_url }}#page=7">Full figure</a></figcaption>
+      <figcaption class="research-caption"><strong>Two-dimensional hydrogen.</strong> Learned and analytical wavefunctions, aligned within each energy level. <span class="caption-source"><a href="{{ '/assets/pdf/icml2024a.pdf' | relative_url }}#page=7">Full figure</a></span></figcaption>
     </figure>
     <div class="secondary">
       <h3><a href="https://arxiv.org/abs/2510.21952">NestedOMM</a></h3>
@@ -49,7 +48,7 @@ _styles: |
     </div>
     <figure>
       <img width="380" height="210" src="{{ '/assets/img/research/neon-energy-levels.svg' | relative_url }}" alt="Nine excitation energies of neon. Computed values and NIST reference levels form two groups, near 16.7 and 18.5 electron volts.">
-      <figcaption><strong>Neon, ten electrons.</strong> All nine excitation energies shown are within 0.05 eV of the NIST reference values in this run. <a href="https://arxiv.org/pdf/2611.21434#page=41">Data in Table 9</a></figcaption>
+      <figcaption class="research-caption"><strong>Neon, ten electrons.</strong> All nine excitation energies shown are within 0.05 eV of the NIST reference values in this run. <span class="caption-source"><a href="https://arxiv.org/pdf/2611.21434#page=41">Data in Table 9</a></span></figcaption>
     </figure>
     <div class="secondary">
       <h3><a href="https://arxiv.org/abs/2507.07222">Molecular dynamics</a></h3>

@@ -4,7 +4,7 @@ permalink: /talks/
 title: talks
 description:
 nav_order: 6
-nav: false
+nav: true
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/talks.css' | relative_url }}">

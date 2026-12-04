@@ -1,0 +1,89 @@
+.research-approach {
+  max-width: 46rem;
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+// Shared figure captions on the overview and research topic pages.
+.research-caption {
+  margin-top: .65rem;
+  color: #5f6368;
+  font-family: inherit;
+  font-size: .875rem;
+  font-weight: 400;
+  line-height: 1.55;
+  text-align: left;
+
+  html[data-theme="dark"] & { color: #b0b5bd; }
+
+  strong { color: inherit; font-weight: 500; }
+
+  .caption-source {
+    display: block;
+    margin-top: .35rem;
+    color: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    font-size: .8125rem;
+    line-height: 1.5;
+  }
+}
+
+.folding-figure {
+  max-width: 50rem;
+  margin: 1.75rem 0 2rem;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  figcaption {
+    max-width: 46rem;
+    margin-top: .8rem;
+  }
+}
+
+.research-methods-intro {
+  margin: 0 0 1rem;
+  font-size: 1.0625rem;
+}
+
+.research-methods {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(1rem, 3vw, 2rem);
+  max-width: 52rem;
+}
+
+.research-method {
+  min-width: 0;
+
+  &--operators { --ink: #00358b; }
+  &--modeling { --ink: #004b24; }
+  &--uncertainty { --ink: #73004e; }
+
+  html[data-theme="dark"] & {
+    &--operators { --ink: #448bfa; }
+    &--modeling { --ink: #30a565; }
+    &--uncertainty { --ink: #cd67ab; }
+  }
+
+  h2 { margin: 0 0 .4rem; font-size: 1.05rem; line-height: 1.4; font-weight: 500; }
+  a { color: var(--ink); }
+  p { margin: 0; font-size: 1rem; line-height: 1.45; }
+}
+
+.research-method a, .folding-figure a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .17em;
+  &:hover, &:focus-visible { text-decoration-thickness: 2px; }
+  &:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+}
+
+@media (max-width: 680px) {
+  .research-methods { grid-template-columns: 1fr; row-gap: 1rem; }
+  .research-method h2 { margin-bottom: .15rem; }
+  .folding-figure { margin: 1.3rem 0 1.6rem; }
+}

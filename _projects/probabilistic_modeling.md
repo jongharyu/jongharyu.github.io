@@ -12,7 +12,6 @@ _styles: |
   .probability-section p { margin: 0 0 .9rem; }
   .probability-section figure { margin: 0; }
   .probability-section img { display: block; width: 100%; height: auto; }
-  .probability-section figcaption { margin-top: .6rem; font-size: .9375rem; line-height: 1.45; text-align: left; }
   .probability-topic .mi-plots { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .5rem; background: white; color: #242b32; padding: .45rem; }
   .probability-topic .plot-label { grid-column: 1 / -1; color: #242b32; font-size: .875rem; line-height: 1.3; text-align: center; }
   .probability-topic .generation-figure { max-width: 21rem; }
@@ -40,7 +39,7 @@ _styles: |
         <img width="304" height="356" src="{{ '/assets/img/research/infonce-anchor-gaussian.png' | relative_url }}" alt="InfoNCE-anchor estimates track the increasing true mutual information from two to ten bits.">
         <div class="plot-label">Training iterations</div>
       </div>
-      <figcaption>On transformed Gaussian data, InfoNCE-anchor tracks the true mutual information (black) beyond InfoNCE's bound. Green and orange use joint and separable critics. <a href="https://arxiv.org/pdf/2510.25983#page=8">Figure 1(a)</a></figcaption>
+      <figcaption class="research-caption">On transformed Gaussian data, InfoNCE-anchor tracks the true mutual information (black) beyond InfoNCE's bound. Green and orange use joint and separable critics. <span class="caption-source"><a href="https://arxiv.org/pdf/2510.25983#page=8">Figure 1(a)</a></span></figcaption>
     </figure>
   </div>
 
@@ -52,7 +51,7 @@ _styles: |
     </div>
     <figure class="generation-figure">
       <img width="576" height="576" src="{{ '/assets/img/research/smt-interpolation.png' | relative_url }}" alt="Nine rows of generated ImageNet images. Each row varies smoothly between two noise inputs while keeping the image class fixed.">
-      <figcaption><strong>One-step ImageNet generation.</strong> Each row interpolates between two noise inputs within one class. <a href="{{ '/assets/pdf/icml2025a.pdf' | relative_url }}#page=24">Figure 6</a></figcaption>
+      <figcaption class="research-caption"><strong>One-step ImageNet generation.</strong> Each row interpolates between two noise inputs within one class. <span class="caption-source"><a href="{{ '/assets/pdf/icml2025a.pdf' | relative_url }}#page=24">Figure 6</a></span></figcaption>
     </figure>
   </div>
 

@@ -12,7 +12,7 @@ math: true
 <link rel="stylesheet" href="{{ '/assets/css/details.css' | relative_url }}">
 
 <div class="publications-compact" id="publications-list">
-  <noscript><style>.publications-compact .publication-panel[hidden] { display: block !important; } .publications-compact .publication-selected-filter { display: none; }</style></noscript>
+  <noscript><style>.publications-compact .publication-panel[hidden] { display: block !important; } .publications-compact .publication-selected-filter, .publications-compact .publication-kind-filter { display: none; }</style></noscript>
   <div class="publication-toolbar">
     <div class="publication-search-field">
       <label for="publication-search">Search</label>
@@ -34,6 +34,22 @@ math: true
     </div>
   </div>
   <div class="publication-status-line">
+    <fieldset class="publication-kind-filter">
+      <legend class="sr-only">Publication status</legend>
+      <label class="publication-kind-option">
+        <input type="radio" name="publication-kind" value="all" checked aria-controls="publication-results">
+        <span>All</span>
+      </label>
+      <label class="publication-kind-option">
+        <input type="radio" name="publication-kind" value="published" aria-controls="publication-results">
+        <span>Published</span>
+      </label>
+      <label class="publication-kind-option">
+        <input type="radio" name="publication-kind" value="preprint" aria-controls="publication-results">
+        <span>Preprints</span>
+      </label>
+    </fieldset>
+
     <label class="publication-selected-filter" for="publication-selected">
       <input type="checkbox" id="publication-selected" aria-controls="publication-results">
       <span>Selected papers only</span>

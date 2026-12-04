@@ -616,6 +616,7 @@ We demonstrate the effectiveness of the proposed optimization framework for use 
   pdf={https://arxiv.org/pdf/2611.21434},
   html={https://neurips.cc/virtual/2026/poster/152810},
   code={https://github.com/MinchanJeong/NestedLoRA-VMC},
+  poster={neurips2026-nestedlora-vmc-poster.pdf},
   abstract={The electronic Schrödinger equation encodes a molecule's electronic structure and quantum properties, but solving it scales exponentially with the number of electrons. Solving this equation with neural-network variational Monte Carlo (VMC) has reached chemical accuracy on the ground state of small molecules; extending this success to excited states is constrained by two existing paradigms. Penalty-based methods need $K$ Laplacians per step but require tuning the overlap-penalty weights against the energy gaps they aim to compute. Natural excited states VMC (NES-VMC) is penalty-free, but it combines the $K$ ansatzes into one determinant, whose local energy requires $K^2$ Laplacians per step. We resolve this trade-off via low-rank approximation (LoRA) reparameterization of the rank-$K$ variational objective. The reparameterized objective admits a VMC-compatible stochastic gradient estimator via MCMC sampling from the per-state Born densities, and a sequential nesting scheme recovers the lowest $K$ eigenstates in eigenvalue order. The resulting algorithm, NestedLoRA-VMC, inherits a global optimality guarantee from the LoRA principle. On the first-row atoms Li through Ne at $K=10$, its accuracy is comparable to that of NES-VMC and of a state-of-the-art penalty-based method.},
   tldr={We adapt nested low-rank approximation to neural variational Monte Carlo to learn ordered low-energy quantum states, avoiding overlap-penalty tuning and reducing the per-step cost compared with NES-VMC.},
 }
@@ -712,6 +713,7 @@ The utility of the proposed approach is demonstrated through experiments for joi
 
 # unpublished technical reports
 @report{Jayashankar--Ryu--Xu--Wornell2024,
+  publication_status={preprint},
   keywords={probabilistic-modeling,deep-learning,divergence-matching},
   abbr={Tech. Report},
   title={Lifted Residual Score Estimation},

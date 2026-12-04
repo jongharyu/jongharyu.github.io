@@ -2,46 +2,29 @@
 layout: page
 permalink: /repositories/
 title: repositories
-description: <!--- Edit the `_data/repositories.yml` and change the `github_users` and `github_repos` lists to include your own GitHub profile and repositories. --->
+description: Code from selected research projects.
 nav: false
 nav_order: 7
 ---
 
-<!-- {% if site.data.repositories.github_users %}
-
-## GitHub users
-
-<div class="repositories d-flex flex-wrap flex-md-row flex-column justify-content-between align-items-center">
-  {% for user in site.data.repositories.github_users %}
-    {% include repository/repo_user.liquid username=user %}
-  {% endfor %}
-</div> -->
-
----
-
-{% if site.repo_trophies.enabled %}
-{% for user in site.data.repositories.github_users %}
-{% if site.data.repositories.github_users.size > 1 %}
-
-  <h4>{{ user }}</h4>
-  {% endif %}
-  <div class="repositories d-flex flex-wrap flex-md-row flex-column justify-content-between align-items-center">
-  {% include repository/repo_trophies.liquid username=user %}
-  </div>
-
----
-
-{% endfor %}
-{% endif %}
-{% endif %}
+<link rel="stylesheet" href="{{ '/assets/css/repositories.css' | relative_url }}">
 
 {% if site.data.repositories.github_repos %}
-
-<!-- ## GitHub Repositories -->
-
-<div class="repositories d-flex flex-wrap flex-md-row flex-column justify-content-between align-items-center">
+<ul class="repository-list">
   {% for repo in site.data.repositories.github_repos %}
-    {% include repository/repo.liquid repository=repo %}
+    {% assign description = site.data.repositories.repo_descriptions[repo] %}
+    {% assign papers = site.data.repositories.repo_papers[repo] %}
+    <li class="repository-entry">
+      <h2 class="repository-name"><a href="https://github.com/{{ repo | escape }}">{{ repo | escape }}</a></h2>
+      {% if description or papers %}
+        <p class="repository-description">
+          {{ description | escape }}
+          {% for paper in papers %}
+            <a class="repository-paper" href="{{ '/publications/' | relative_url }}#{{ paper.key | escape }}" title="{{ paper.title | escape }}" aria-label="{{ paper.title | escape }} ({{ paper.venue | escape }})">[{{ paper.venue | escape }}]</a>
+          {% endfor %}
+        </p>
+      {% endif %}
+    </li>
   {% endfor %}
-</div>
+</ul>
 {% endif %}
