@@ -1,62 +1,63 @@
 ---
 layout: page
-title: probabilistic and generative modeling
-description: 
-img: 
+title: probabilistic modeling and sampling
 importance: 2
 category: research
-related_publications: true
+_styles: |
+  .probability-topic { max-width: 52rem; }
+  .probability-topic .opening { max-width: 43rem; font-size: 1.125rem; line-height: 1.55; }
+  .probability-topic h2 { margin: 1.8rem 0 .9rem; font-size: 1.35rem; }
+  .probability-topic a { text-decoration: underline; text-underline-offset: .15em; }
+  .probability-section { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+  .probability-section p { margin: 0 0 .9rem; }
+  .probability-section figure { margin: 0; }
+  .probability-section img { display: block; width: 100%; height: auto; }
+  .probability-section figcaption { margin-top: .6rem; font-size: .9375rem; line-height: 1.45; text-align: left; }
+  .probability-topic .mi-plots { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .5rem; background: white; color: #242b32; padding: .45rem; }
+  .probability-topic .plot-label { grid-column: 1 / -1; color: #242b32; font-size: .875rem; line-height: 1.3; text-align: center; }
+  .probability-topic .generation-figure { max-width: 21rem; }
+  .probability-topic .posterior { max-width: 43rem; }
+  @media (max-width: 720px) {
+    .probability-section { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+    .probability-section figure { width: 100%; max-width: 26rem; }
+    .probability-section .generation-figure { max-width: 21rem; }
+  }
 ---
 
-## overview
+<div class="probability-topic">
+  <p class="opening">Given samples from a distribution, what should we estimate for the task we want to solve? I study learning principles for density ratios and scores, and how to use these quantities for estimation, representation learning, and generation.</p>
 
-Probabilistic and generative modeling are core components of statistical inference and modern machine learning, supporting tasks such as representation learning, scientific data modeling, and structured prediction. I develop probabilistic and generative modeling methods grounded in first principles, including divergence minimization and density-ratio estimation with statistical guarantees. The goal is to design learning objectives that are stable, interpretable, and effective in high-dimensional scientific settings, while offering a unified view of methods that are often studied separately.
+  <h2>Density ratios</h2>
+  <div class="probability-section">
+    <div>
+      <p>Density ratios let us compare distributions and quantify statistical dependence. We study how to learn them through contrastive objectives. Our work on noise-contrastive estimation connects methods for learning unnormalized models and establishes finite-sample guarantees for exponential families. <a href="https://arxiv.org/abs/2409.18209">NCE</a></p>
+      <p>In related work, we ask what contrastive learning actually estimates. Adding an anchor class to InfoNCE makes density-ratio estimation consistent and gives us a way to estimate mutual information accurately. <a href="https://arxiv.org/abs/2510.25983">InfoNCE-anchor</a></p>
+    </div>
+    <figure>
+      <div class="mi-plots">
+        <div class="plot-label">Mutual information (bits)</div>
+        <img width="304" height="356" src="{{ '/assets/img/research/infonce-gaussian.png' | relative_url }}" alt="InfoNCE estimates level off near six bits as the true mutual information rises from two to ten bits.">
+        <img width="304" height="356" src="{{ '/assets/img/research/infonce-anchor-gaussian.png' | relative_url }}" alt="InfoNCE-anchor estimates track the increasing true mutual information from two to ten bits.">
+        <div class="plot-label">Training iterations</div>
+      </div>
+      <figcaption>On transformed Gaussian data, InfoNCE-anchor tracks the true mutual information (black) beyond InfoNCE's bound. Green and orange use joint and separable critics. <a href="https://arxiv.org/pdf/2510.25983#page=8">Figure 1(a)</a></figcaption>
+    </figure>
+  </div>
 
-Below are some recent works in this direction.
+  <h2>Scores and generation</h2>
+  <div class="probability-section">
+    <div>
+      <p>A score describes how log density changes locally. We use score estimation to obtain gradients for matching a model distribution to data.</p>
+      <p>Score-of-Mixture Training estimates scores of mixtures of real and generated samples, and uses them to update a generator. This lets us train a model that generates a sample in one step, either from scratch or by distilling a pretrained diffusion model. <a href="https://arxiv.org/abs/2502.09609">SMT and SMD</a></p>
+    </div>
+    <figure class="generation-figure">
+      <img width="576" height="576" src="{{ '/assets/img/research/smt-interpolation.png' | relative_url }}" alt="Nine rows of generated ImageNet images. Each row varies smoothly between two noise inputs while keeping the image class fixed.">
+      <figcaption><strong>One-step ImageNet generation.</strong> Each row interpolates between two noise inputs within one class. <a href="{{ '/assets/pdf/icml2025a.pdf' | relative_url }}#page=24">Figure 6</a></figcaption>
+    </figure>
+  </div>
 
-### score-of-mixture training for one-step generative models {% cite Jayashankar--Ryu--Wornell2025 %}
-
-Recent advances in diffusion modeling aim to reduce sampling complexity while maintaining high sample quality. In {% cite Jayashankar--Ryu--Wornell2025 %}, we introduce the Score-of-Mixture framework, a new formulation for training one-step score-based generative models based on statistical divergence minimization. The method uses score estimation for gradient evaluation during training, and achieves stable optimization and state-of-the-art sample quality.
-
-<div class="text-center">
-  {% include figure.liquid
-      loading="eager"
-      path="assets/img/research/smt_overview.png"
-      class="img-fluid rounded z-depth-1 w-75"
-  %}
+  <div class="posterior">
+    <h2>Posterior sampling</h2>
+    <p>Sampling can also be a way to make a decision. In early work on communication, we studied randomized decoding by sampling a message from its posterior. We analyzed how rejection sampling and Markov chain Monte Carlo trade computational cost for decoding accuracy. <a href="{{ '/assets/pdf/allerton2018.pdf' | relative_url }}">Monte Carlo decoding</a></p>
+  </div>
 </div>
-
-### unifying and improving contrastive learning principles
-
-#### (1) unified learning principles for energy-based models {% cite Ryu--Shah--Wornell2025 %}
-Energy-based models are expressive and broadly used in generative modeling, causal inference, and computational physics, but are difficult to train due to the unknown partition function. In {% cite Ryu--Shah--Wornell2025 %}, we provide a unified analysis of many existing estimators through noise contrastive estimation within a Bregman divergence framework. This perspective clarifies connections among methods, provides statistical consistency guarantees, and identifies common failure modes.
-
-<div class="text-center">
-  {% include figure.liquid
-      loading="eager"
-      path="assets/img/publication_preview/icml2025b.png"
-      class="img-fluid rounded z-depth-1 w-50"
-  %}
-</div>
-
-#### (2) consistent neural density-ratio estimation {% cite Ryu--Yeddanapudi--Xu--Wornell2026 %}
-InfoNCE is widely used for representation learning, yet its relationship to mutual information has remained unclear.  
-In {% cite Ryu--Yeddanapudi--Xu--Wornell2026 %}, we demystify the InfoNCE objective by providing the sharp information-theoretic characterization of the objective, and introduce a simple correction that resolves this issue, yielding consistent density-ratio and mutual-information estimation. This provides a principled basis for ratio-based learning across various downstream tasks in machine learning.
-
-<div class="text-center">
-  {% include figure.liquid
-      loading="eager"
-      path="assets/img/publication_preview/infonce.png"
-      class="img-fluid rounded z-depth-1 w-75"
-  %}
-</div>
-
-## broader perspective
-
-These probabilistic tools support a range of modeling tasks, including score-based generative modeling for scientific data, energy-based formulations for structured prediction, and ratio-based training for representation learning and distribution estimation.
-
-Probabilistic and generative modeling connect modern deep learning with classical ideas in **statistics**, **information theory**, and **stochastic processes**. Ongoing work includes:
-
-- developing score-based models aligned with operator and spectral structure,  
-- integrating ratio-based learning with uncertainty quantification,  
-- and applying these methods to scientific inverse problems and simulation pipelines.

@@ -2,20 +2,45 @@
 layout: page
 title: research
 permalink: /research/
-description: 
 nav: true
 nav_order: 3
-horizontal: false
+topics:
+  - label: Spectral learning
+    url: /research/neural-spectral-methods/
+    color: operators
+    question: Which features of a trajectory capture the slow motions of a molecule?
+  - label: Modeling and sampling
+    url: /research/probabilistic-modeling/
+    color: modeling
+    question: Can we generate molecular shapes in the proportions we would see at equilibrium?
+  - label: Uncertainty quantification
+    url: /research/uncertainty-quantification/
+    color: uncertainty
+    question: How precisely can we estimate the folded fraction? What if our samples come from a learned model?
 ---
 
-My research develops the **mathematical and statistical foundations of scientific machine learning**.
-Modern machine learning has produced impressive results, yet many methods still lack generalizability, interpretability, and reliability, which are essential for scientific inference and decision making.
+I develop and analyze algorithms for high-dimensional systems. I often start with a scientific question and ask what I need to learn from data to answer it. Take protein folding. A simulation follows every atom in a protein, but can a few coordinates capture how it folds?
+{: .research-approach }
 
-Toward scalable and reliable scientific discovery, my work focuses on three core pillars: 
-1. **[scalable operator learning](/research/neural-spectral-methods/)**,  
-2. **[probabilistic and generative modeling](/research/probabilistic-modeling)**, and  
-3. **[uncertainty quantification](/research/uncertainty-quantification)**.
+<figure class="folding-figure">
+  <picture>
+    <source media="(max-width: 575px)" srcset="{{ '/assets/img/research/chignolin-compactness-mobile.svg' | relative_url }}">
+    <img src="{{ '/assets/img/research/chignolin-compactness.svg' | relative_url }}" width="800" height="245" alt="Chignolin backbone structures above the corresponding times on a trace of backbone size. A more extended chain has a larger radius.">
+  </picture>
+  <figcaption>
+    <strong>Chignolin over 100 nanoseconds.</strong> The curve measures how spread out its backbone is. In our <a href="{{ '/assets/pdf/neurips2025a.pdf' | relative_url }}#page=30">Koopman study</a>, we found that a single coordinate learned from molecular trajectories tracked this change in compactness.
+    <a class="folding-data" href="https://doi.org/10.5281/zenodo.10681926">Data from Marshall, Raddi &amp; Voelz</a>
+  </figcaption>
+</figure>
 
-In the long term, I aim to build a coherent framework for **reliable scientific machine learning** by integrating **spectral**, **probabilistic**, and **information-theoretic** principles into algorithms with provable performance guarantees.
+I approach problems like this by developing foundational methods in three areas.
+{: .research-methods-intro }
 
-For more details, check out the individual page for each pillar.
+<div class="research-methods">
+{% for topic in page.topics %}
+  <section class="research-method research-method--{{ topic.color }}">
+    <h2><a href="{{ topic.url | relative_url }}">{{ topic.label }}</a></h2>
+    <p>{{ topic.question }}</p>
+  </section>
+{% endfor %}
+</div>

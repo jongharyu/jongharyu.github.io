@@ -18,7 +18,12 @@
           <tr>
             <th scope="row" style="width: 20%">{{ item.date | date: '%b %d, %Y' }}</th>
             <td>
-              {% if item.inline %}
+              {% if item.acceptance %}
+                <details class="news-acceptance">
+                  <summary>{{ item.title | escape }}</summary>
+                  <div class="paper-details">{{ item.content | emojify }}</div>
+                </details>
+              {% elsif item.inline %}
                 {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
               {% else %}
                 <a class="news-title" href="{{ item.url | relative_url }}">{{ item.title }}</a>
@@ -28,6 +33,7 @@
         {% endfor %}
       </table>
     </div>
+    <script defer src="{{ '/assets/js/news-disclosures.js' | relative_url }}"></script>
   {% else %}
     <p>No news so far...</p>
   {% endif %}

@@ -1,91 +1,59 @@
 ---
 layout: page
-title: neural spectral methods
-description: 
-img:
+title: spectral learning
 importance: 1
 category: research
-related_publications: true
+_styles: |
+  .operator-topic { max-width: 52rem; }
+  .operator-topic .opening { max-width: 43rem; font-size: 1.125rem; line-height: 1.55; }
+  .operator-topic h2 { margin: 1.8rem 0 .9rem; font-size: 1.35rem; }
+  .operator-topic h3 { margin: 0 0 .3rem; font-size: 1.05rem; font-weight: 500; line-height: 1.4; }
+  .operator-topic a { text-decoration: underline; text-underline-offset: .15em; }
+  .operator-section { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: "primary figure" "secondary figure"; gap: 1.1rem 2rem; align-items: start; }
+  .operator-section .primary { grid-area: primary; }
+  .operator-section .secondary { grid-area: secondary; }
+  .operator-section p { margin: 0; }
+  .operator-section figure { grid-area: figure; margin: 0; }
+  .operator-section figure img { display: block; width: 100%; height: auto; }
+  .operator-section figcaption { margin-top: .6rem; font-size: .9375rem; line-height: 1.45; text-align: left; }
+  @media (max-width: 720px) {
+    .operator-section { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "primary" "figure" "secondary"; }
+    .operator-section figure { width: 100%; max-width: 26rem; }
+  }
 ---
 
-## overview
+<div class="operator-topic">
+  <p class="opening">Many scientific and machine learning problems have an associated linear operator. I study how to learn the spectral modes of these operators directly from samples. These modes can describe quantum states, reveal slow dynamics, or serve as representations for learning.</p>
 
-Neural spectral methods aim to learn the dominant spectral structure of linear operators that arise across scientific and machine learning applications, including solving PDEs, analyzing nonlinear dynamics, and learning compact representations. These methods parameterize eigenfunctions with neural networks and train them using variational principles, offering scalability and flexibility beyond classical Galerkin and finite-element approaches.
+  <h2>Methods</h2>
+  <div class="operator-section">
+    <div class="primary">
+      <h3><a href="https://proceedings.mlr.press/v235/ryu24b.html">NeuralSVD (NestedLoRA)</a></h3>
+      <p>Our starting point is the connection between spectral decomposition and low-rank approximation. We develop a nested approximation objective whose solutions recover the singular functions in order. NeuralSVD uses neural networks to optimize this objective from samples, allowing us to work with operators on high-dimensional spaces.</p>
+    </div>
+    <figure>
+      <img width="452" height="258" src="{{ '/assets/img/research/hydrogen-modes.svg' | relative_url }}" alt="Learned and analytical wavefunctions for two-dimensional hydrogen, showing a central peak, two lobes, and four lobes.">
+      <figcaption><strong>Two-dimensional hydrogen.</strong> Learned and analytical wavefunctions, aligned within each energy level. <a href="{{ '/assets/pdf/icml2024a.pdf' | relative_url }}#page=7">Full figure</a></figcaption>
+    </figure>
+    <div class="secondary">
+      <h3><a href="https://arxiv.org/abs/2510.21952">NestedOMM</a></h3>
+      <p>The same nesting idea extends to other variational principles. We revisit orbital minimization, a classical method from electronic structure theory, and derive an objective for the leading eigenspace of a positive semidefinite operator. With nesting and neural networks, this gives us ordered eigenfunctions without explicit orthogonalization during training.</p>
+    </div>
+  </div>
 
-My work develops neural spectral methods through two complementary variational frameworks:
-
-1. **Low-rank approximation (NestedLoRA / NeuralSVD)** for compact operators {% cite Ryu--Xu--Erol--Bu--Zheng--Wornell2024 %}.
-2. **Orbital minimization methods (NestedOMM)** for positive-semidefinite operators {% cite Ryu--Zhou--Wornell2025 %}.
-
-Both proposals use a simple *nesting* strategy to learn ordered eigenfunctions during training, removing the need for explicit orthogonality constraints and enabling stable optimization. These methods provide improved spectral accuracy, stronger sample efficiency, and robustness across operator learning tasks.
-
-{% include figure.liquid loading="eager" path="assets/img/research/neural_spectral_method.png" class="img-fluid rounded z-depth-1" %}
-
-## applications
-
-### computational physics and representation learning
-
-These tools can be applied to solving PDEs as well as representation learning for reinforcement learning and graph data as demonstrated in {% cite Ryu--Xu--Erol--Bu--Zheng--Wornell2024 %} and {% cite Ryu--Zhou--Wornell2025 %}.
-
-<div class="text-center">
-  {% include figure.liquid
-      loading="eager"
-      path="assets/img/research/neuralsvd_hydrogen_all.png"
-      class="img-fluid rounded z-depth-1 w-75"
-  %}
+  <h2>Applications</h2>
+  <div class="operator-section">
+    <div class="primary">
+      <h3><a href="https://arxiv.org/abs/2611.21434">Quantum chemistry</a></h3>
+      <p>Electronic excited states are essential for understanding how atoms and molecules respond to light. Computing them requires solving an eigenvalue problem in the joint coordinates of all electrons. We bring the nesting principle into neural variational Monte Carlo to learn several states together. For atoms from lithium through neon, we computed ten low-energy states with excitation energies comparable in accuracy to leading methods.</p>
+    </div>
+    <figure>
+      <img width="380" height="210" src="{{ '/assets/img/research/neon-energy-levels.svg' | relative_url }}" alt="Nine excitation energies of neon. Computed values and NIST reference levels form two groups, near 16.7 and 18.5 electron volts.">
+      <figcaption><strong>Neon, ten electrons.</strong> All nine excitation energies shown are within 0.05 eV of the NIST reference values in this run. <a href="https://arxiv.org/pdf/2611.21434#page=41">Data in Table 9</a></figcaption>
+    </figure>
+    <div class="secondary">
+      <h3><a href="https://arxiv.org/abs/2507.07222">Molecular dynamics</a></h3>
+      <p>In molecular dynamics, we want to identify the slow processes that govern how a molecule changes shape. We learn singular functions of the Koopman operator from time-lagged observations and use them as coordinates for the dynamics. In <a href="{{ '/research/' | relative_url }}">chignolin</a>, a single learned coordinate tracked the change in compactness during folding.</p>
+    </div>
+  </div>
 </div>
-<div class="caption">
-    NestedLoRA learns the eigenfunctions of the Hamiltonian of the 2D hydrogen atom.
-</div>
-
-<div class="text-center">
-  {% include figure.liquid
-      loading="eager"
-      path="assets/img/research/neuralsvd_sketchy_all.png"
-      class="img-fluid rounded z-depth-1 w-75"
-  %}
-</div>
-<div class="caption">
-    NestedLoRA can learn structured representations for complex datasets.
-</div>
-
-### nonlinear dynamics
-
-Another important application is **Koopman operator learning** for nonlinear dynamical systems. In {% cite Jeong--Ryu--Yun--Wornell2025 %}, we demonstrate that NestedLoRA (a.k.a. NeuralSVD) learns compact Koopman approximations more accurately and efficiently than VAMPnet and DPNet, enabling better long-horizon prediction and interpretable dynamical modes.
-
-
-<div class="text-center">
-  {% include figure.liquid
-      loading="eager"
-      path="assets/img/research/neuralsvd_koopman_multistep.png"
-      class="img-fluid rounded z-depth-1 w-75"
-  %}
-</div>
-<div class="caption">
-    NestedLoRA achieves improved long-horizon prediction for stochastic dynamical systems.
-</div>
-
-
-<div class="text-center">
-  {% include figure.liquid
-      loading="eager"
-      path="assets/img/research/neuralsvd_koopman_langevin.png"
-      class="img-fluid rounded z-depth-1 w-75"
-  %}
-</div>
-<div class="caption">
-    NestedLoRA learns eigenfunctions of continuous-time Langevin dynamics.
-</div>
-
-### quantum chemistry
-
-We extend our NestedLoRA framework to **quantum excited-state computation** {% cite Jeong--Ryu--Yun--Wornell2026 %} (**NeurIPS 2026**). The new method, called **NestedLoRA-VMC**, learns states in energy order without overlap penalties, reducing the per-step Laplacian count from quadratic in the number of states (NES-VMC) to linear. We demonstrate that it achieves accuracy comparable to both NES-VMC and the penalty-based method for ten states of first-row atoms (Li–Ne).
-
-## broader perspective
-
-Neural spectral methods sit at the interface of **operator theory**, **numerical linear algebra**, **information theory**, and **deep learning**.  
-They provide a structured approach for learning operators in scientific machine learning, and open directions include:
-- extensions to higher-dimensional problems;
-- convergence analysis of neural spectral methods;
-- integration with uncertainty quantification;
-- and spectral methods for generative and inverse modeling.

@@ -2,24 +2,27 @@
 layout: about
 title: about
 permalink: /
-subtitle:
-
+subtitle: >-
+  Wormley Family Early Career Assistant Professor<br>
+  <a href="https://www.eecs.psu.edu/">CSE</a> &middot; <a href="https://icds.psu.edu/">ICDS</a>, Penn State
 profile:
   align: right
   image: headshot.jpg
-  image_circular: false # crops the image to make it circular
+  image_circular: false
   more_info: >
     <p>Room W324</p>
     <p>Westgate Building</p>
-    <p>University Park, PA  16802 </p>
+    <p>University Park</p>
+    <p>PA  16802 </p>
 
 selected_papers: false # includes a list of papers marked as "selected={true}"
 social: false # includes social icons at the bottom of the page
 
+
 announcements:
-  enabled: true # includes a list of news items
-  scrollable: false # adds a vertical scroll bar if there are more than 3 news items
-  limit: 5 # leave blank to include all the news in the `_news` folder
+  enabled: true
+  scrollable: false
+  limit: 5
 
 latest_posts:
   enabled: false
@@ -27,34 +30,22 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-I am a Wormley Family Early Career Assistant Professor in the [Department of Computer Science and Engineering](https://www.eecs.psu.edu/) and a faculty co-hire in the [Institute for Computational and Data Sciences](https://icds.psu.edu/) at [Penn State](https://www.psu.edu/). 
+<link rel="stylesheet" href="{{ '/assets/css/details.css' | relative_url }}">
 
-I develop the <span class="about-emphasis-1">mathematical and statistical foundations of scientific machine learning</span>. My work connects <span class="about-emphasis-2">operator learning</span>, <span class="about-emphasis-2">generative modeling</span>, and <span class="about-emphasis-2">uncertainty quantification</span> to make scientific inference more scalable and reliable.
+I develop algorithms for scientific machine learning and study when and why they work. My research interests include <span class="topic-operators">spectral learning</span>, <span class="topic-modeling">probabilistic modeling (generative modeling and sampling)</span>, and <span class="topic-uncertainty">uncertainty quantification</span>.
+{: .home-intro }
 
-My first name is pronounced **Jong-ha** (Korean: 종하), but I usually go by **Jon**.
+[{{ site.data.socials.email }}](mailto:{{ site.data.socials.email | encode_email }}) 
 
-[CV (September 2026)]({{ site.data.socials.cv_pdf | relative_url }}) 
+[CV]({{ site.data.socials.cv_pdf | relative_url }}) · [Google Scholar](https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }})
+{: .home-contact }
 
-<div style="color:#b30000; border-left:4px solid #b30000; padding-left:10px; margin-top:8px;">
-  <strong>To prospective students:</strong> I plan to recruit a PhD student to join my group in <strong>Fall 2027</strong>. Please see my <a href="/prospective-students/">note to prospective students</a>.
-</div>
+I plan to recruit a PhD student for Fall 2027: [note to prospective students]({{ '/prospective-students/' | relative_url }}).
 
----
+<details markdown="1" class="home-bio">
+<summary>short bio </summary>
 
-## research interests
-
-My recent research centers on three questions:
-
-- **[Spectral operator learning](/research/neural-spectral-methods/):** How can we learn structured operator representations that preserve the essential dynamics and physics of complex systems?
-
-- **[Probabilistic and generative modeling](/research/probabilistic-modeling/):** How can we learn and generate from complex distributions when their densities are unknown or intractable?
-
-- **[Uncertainty quantification](/research/uncertainty-quantification/):** How can we equip predictive models with statistically meaningful uncertainty estimates that support reliable decisions in adaptive settings?
-
-For more details, check out my [research program](/research/) and [publication list](/publications/).
-
----
-
-## bio
+My first name is pronounced **Jong-ha** (Korean: 종하), but I usually go by **Jon**. I am a tenure-track assistant professor in [Computer Science and Engineering](https://www.eecs.psu.edu/) and a faculty co-hire in the [Institute for Computational and Data Sciences](https://icds.psu.edu/) at Penn State.
 
 Before joining Penn State, I was a postdoc at MIT, hosted by [Gregory W. Wornell](http://allegro.mit.edu/~gww/). I received my Ph.D. in Electrical Engineering from UC San Diego, advised by [Young-Han Kim](https://web.eng.ucsd.edu/~yhk/) and [Sanjoy Dasgupta](https://cseweb.ucsd.edu/~dasgupta/), with support from the [Kwanjeong Educational Foundation](http://www.ikef.or.kr/). I earned dual B.S. degrees in Electrical and Computer Engineering and Mathematical Sciences, with a minor in Physics, from Seoul National University, where I graduated with the highest distinction.
+</details>
