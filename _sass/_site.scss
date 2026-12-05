@@ -1,0 +1,78 @@
+// Personal styling kept separate from the theme's versioned Sass.
+:root {
+  --global-theme-color: #00a3a3;
+  --global-hover-color: #007575;
+  --about-emphasis-color-1: #0f5fbf;
+  --about-emphasis-color-2: #a64b00;
+  --about-announcement-bg: rgba(0, 163, 163, 0.08);
+  --about-announcement-border: var(--global-theme-color);
+}
+
+html[data-theme="dark"] {
+  --about-emphasis-color-1: #79b8ff;
+  --about-emphasis-color-2: #ffb86b;
+  --about-announcement-bg: rgba(0, 255, 255, 0.12);
+  --about-announcement-border: var(--global-theme-color);
+}
+
+.about-emphasis-1 {
+  color: var(--about-emphasis-color-1);
+  font-weight: 500;
+}
+.about-emphasis-2 {
+  color: var(--about-emphasis-color-2);
+  font-weight: 500;
+}
+.about-announcement {
+  border-left: 4px solid var(--about-announcement-border);
+  background-color: var(--about-announcement-bg);
+  padding: 0.75rem 0.9rem;
+  margin: 0.6rem 0 1rem;
+  border-radius: 0.2rem;
+}
+
+@media (max-width: 575.98px) {
+  .profile.float-right,
+  .profile.float-left {
+    float: none !important;
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .about-announcement {
+    clear: both;
+  }
+}
+
+.navbar button.nav-link {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.publications h2.bibliography {
+  color: var(--global-text-color);
+  border-top: 0.125px solid var(--global-text-color);
+}
+.publications .links .award.btn {
+  background-color: #ffd700 !important;
+  color: #000 !important;
+  border: 2px solid #b8860b !important;
+  font-weight: 700;
+  box-shadow: 0 0 6px rgba(255, 215, 0, 0.6);
+}
+.tldr {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--global-text-color-light);
+}
+
+// The optional Bootstrap compatibility layer hides .collapse globally.
+// Desktop navigation stays expanded even when the mobile toggle is closed.
+@media (min-width: 576px) {
+  .navbar-expand-sm .navbar-collapse {
+    visibility: visible;
+  }
+}
