@@ -1,1 +1,40 @@
-.teaching-compact{--teaching-muted:#555b63;--teaching-heading:#00666b;max-width:52rem;color:var(--global-text-color);font-size:1rem;line-height:1.55}html[data-theme="dark"] .teaching-compact{--teaching-muted:#b7bbc3;--teaching-heading:#7ccbd0}.teaching-compact section+section{margin-top:2.5rem}.teaching-compact h2{color:var(--teaching-heading);margin:0 0 1.1rem;padding-bottom:.5rem;border-bottom:1px solid var(--global-divider-color);font-size:1.25rem;font-weight:600}.teaching-compact .teaching-course{margin:0 0 1.4rem}.teaching-compact .course-title{margin:0;font-size:1rem;font-weight:600;line-height:1.5}.teaching-compact .course-title a{color:inherit;text-decoration:none}.teaching-compact .course-title a:hover{color:var(--global-theme-color);text-decoration:underline}.teaching-compact .course-meta{display:block;margin:.2rem 0 0;color:var(--teaching-muted);font-size:.9375rem;line-height:1.5;font-weight:400}.teaching-compact summary{cursor:pointer}.teaching-compact summary::marker{color:var(--teaching-muted);font-size:.75em}.teaching-compact summary:hover .course-title,.teaching-compact details[open] summary .course-title{color:var(--global-theme-color)}.teaching-compact .course-details{margin:.8rem 0 .25rem;padding:.1rem 0 .1rem 1rem;border-left:2px solid var(--global-divider-color)}.teaching-compact .course-details p{margin:0 0 .8rem}.teaching-compact .course-details h3{margin:.8rem 0 .4rem;font-size:1rem;font-weight:600}.teaching-compact .course-details ol{margin:0;padding-left:1.35rem}.teaching-compact .course-details li{margin:.4rem 0}.teaching-compact .course-details a{text-decoration:underline;text-underline-offset:.15em}.teaching-compact .course-solution{margin-left:.5rem;font-size:.9375rem}.teaching-compact .course-examples{margin-top:.2rem;font-size:.9375rem;line-height:1.6}.teaching-compact :is(a,summary):focus-visible{outline:2px solid var(--global-theme-color);outline-offset:3px}@media(max-width:575px){.teaching-compact section+section{margin-top:2rem}.teaching-compact .course-details{padding-left:.75rem}}
+.teaching-compact {
+  --teaching-muted: #555b63;
+  --teaching-heading: #00666b;
+  max-width: 52rem;
+  color: var(--global-text-color);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+html[data-theme="dark"] .teaching-compact { --teaching-muted: #b7bbc3; --teaching-heading: #7ccbd0; }
+.teaching-compact section + section { margin-top: 2.5rem; }
+.teaching-compact h2 {
+  color: var(--teaching-heading);
+  margin: 0 0 1.1rem;
+  padding-bottom: .5rem;
+  border-bottom: 1px solid var(--global-divider-color);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.teaching-compact .teaching-course { margin: 0 0 1.4rem; }
+.teaching-compact .course-title { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.5; }
+.teaching-compact .course-title a { color: inherit; text-decoration: none; }
+.teaching-compact .course-title a:hover { color: var(--global-theme-color); text-decoration: underline; }
+.teaching-compact .course-meta { display: block; margin: .2rem 0 0; color: var(--teaching-muted); font-size: .9375rem; line-height: 1.5; font-weight: 400; }
+.teaching-compact summary { cursor: pointer; }
+.teaching-compact summary::marker { color: var(--teaching-muted); font-size: .75em; }
+.teaching-compact summary:hover .course-title,
+.teaching-compact details[open] summary .course-title { color: var(--global-theme-color); }
+.teaching-compact .course-details { margin: .8rem 0 .25rem; padding: .1rem 0 .1rem 1rem; border-left: 2px solid var(--global-divider-color); }
+.teaching-compact .course-details p { margin: 0 0 .8rem; }
+.teaching-compact .course-details h3 { margin: .8rem 0 .4rem; font-size: 1rem; font-weight: 600; }
+.teaching-compact .course-details ol { margin: 0; padding-left: 1.35rem; }
+.teaching-compact .course-details li { margin: .4rem 0; }
+.teaching-compact .course-details a { text-decoration: underline; text-underline-offset: .15em; }
+.teaching-compact .course-solution { margin-left: .5rem; font-size: .9375rem; }
+.teaching-compact .course-examples { margin-top: .2rem; font-size: .9375rem; line-height: 1.6; }
+.teaching-compact :is(a,summary):focus-visible { outline: 2px solid var(--global-theme-color); outline-offset: 3px; }
+@media (max-width: 575px) {
+  .teaching-compact section + section { margin-top: 2rem; }
+  .teaching-compact .course-details { padding-left: .75rem; }
+}
