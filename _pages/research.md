@@ -4,6 +4,16 @@ title: research
 permalink: /research/
 nav: true
 nav_order: 3
+dropdown: true
+children:
+  - title: overview
+    permalink: /research/
+  - title: group
+    permalink: /group/
+  - title: publications
+    permalink: /publications/
+  - title: talks
+    permalink: /talks/
 topics:
   - label: Spectral learning
     url: /research/neural-spectral-methods/

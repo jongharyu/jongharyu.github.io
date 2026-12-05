@@ -284,6 +284,14 @@ ul.task-list input[type="checkbox"] {
   opacity: 0.95;
 }
 
+.navbar button.nav-link {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
 .navbar .dropdown-menu,
 .btn-group.dropdown .dropdown-menu {
   background-color: var(--global-bg-color);
