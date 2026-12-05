@@ -10,7 +10,6 @@ contact_note: >
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
   # A simple, whitespace theme for academics. Based on [*folio](https://github.com/bogoli/-folio) design.
 footer_text: >-
-  <a href="/talks/">Talks</a> ·
   <a href="/repositories/">Repositories</a> ·
   <a href="https://github.com/jongharyu">GitHub</a> ·
   <a href="https://www.linkedin.com/in/jongha-ryu-997ba7a7/">LinkedIn</a>
