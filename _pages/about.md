@@ -35,9 +35,7 @@ latest_posts:
 I develop algorithms for scientific machine learning and study when and why they work. My research interests include <span class="topic-operators">spectral learning</span>, <span class="topic-modeling">probabilistic modeling (generative modeling and sampling)</span>, and <span class="topic-uncertainty">uncertainty quantification</span>.
 {: .home-intro }
 
-[{{ site.data.socials.email }}](mailto:{{ site.data.socials.email | encode_email }}) 
-
-[CV]({{ site.data.socials.cv_pdf | relative_url }}) · [Google Scholar](https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }})
+[Email](mailto:{{ site.data.socials.email | encode_email }}) · [CV]({{ site.data.socials.cv_pdf | relative_url }}) · [Google Scholar](https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }})
 {: .home-contact }
 
 <address class="home-office">{{ page.profile.more_info }}</address>
