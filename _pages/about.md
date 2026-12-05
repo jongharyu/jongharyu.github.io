@@ -38,8 +38,6 @@ I develop algorithms for scientific machine learning and study when and why they
 [Email](mailto:{{ site.data.socials.email | encode_email }}) · [CV]({{ site.data.socials.cv_pdf | relative_url }}) · [Google Scholar](https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }})
 {: .home-contact }
 
-<address class="home-office">{{ page.profile.more_info }}</address>
-
 I plan to recruit 1-2 PhD students for Fall 2027: [note to prospective students]({{ '/prospective-students/' | relative_url }}).
 
 <details markdown="1" class="home-bio">
