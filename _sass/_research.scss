@@ -59,14 +59,14 @@
 .research-method {
   min-width: 0;
 
-  &--operators { --ink: #00358b; }
-  &--modeling { --ink: #004b24; }
-  &--uncertainty { --ink: #73004e; }
+  &--operators { --ink: #1261dc; }
+  &--modeling { --ink: #008248; }
+  &--uncertainty { --ink: #b51c84; }
 
   html[data-theme="dark"] & {
-    &--operators { --ink: #448bfa; }
-    &--modeling { --ink: #30a565; }
-    &--uncertainty { --ink: #cd67ab; }
+    &--operators { --ink: #78aaff; }
+    &--modeling { --ink: #5ed593; }
+    &--uncertainty { --ink: #ed91cb; }
   }
 
   h2 { margin: 0 0 .4rem; font-size: 1.05rem; line-height: 1.4; font-weight: 500; }
