@@ -45,9 +45,11 @@ I develop algorithms for scientific machine learning and study when and why they
 I plan to recruit a PhD student for Fall 2027: [note to prospective students]({{ '/prospective-students/' | relative_url }}).
 
 <details markdown="1" class="home-bio">
-<summary>short bio </summary>
+<summary>short bio</summary>
+<div markdown="1" class="home-bio-content">
 
 My first name is pronounced **Jong-ha** (Korean: 종하), but I usually go by **Jon**. I am a tenure-track assistant professor in [Computer Science and Engineering](https://www.eecs.psu.edu/) and a faculty co-hire in the [Institute for Computational and Data Sciences](https://icds.psu.edu/) at Penn State.
 
 Before joining Penn State, I was a postdoc at MIT, hosted by [Gregory W. Wornell](http://allegro.mit.edu/~gww/). I received my Ph.D. in Electrical Engineering from UC San Diego, advised by [Young-Han Kim](https://web.eng.ucsd.edu/~yhk/) and [Sanjoy Dasgupta](https://cseweb.ucsd.edu/~dasgupta/), with support from the [Kwanjeong Educational Foundation](http://www.ikef.or.kr/). I earned dual B.S. degrees in Electrical and Computer Engineering and Mathematical Sciences, with a minor in Physics, from Seoul National University, where I graduated with the highest distinction.
+</div>
 </details>

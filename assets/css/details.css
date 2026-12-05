@@ -7,7 +7,7 @@ html[data-theme="dark"] {
   --detail-bg: #252a31;
   --detail-border: #444c57;
 }
-.post .home-bio[open],
+.post .home-bio-content,
 .news .news-acceptance .paper-details,
 .publications-compact .publication-panel,
 .teaching-compact .course-details,
@@ -24,12 +24,7 @@ html[data-theme="dark"] {
   line-height: 1.65;
   overflow-wrap: anywhere;
 }
-.post .home-bio[open] summary {
-  font-family: Roboto, sans-serif;
-  font-size: 1rem;
-  line-height: 1.5;
-}
-.post .home-bio[open] > :last-child { margin-bottom: 0; }
+.post .home-bio-content > :last-child { margin-bottom: 0; }
 .news .news-acceptance .paper-details { margin: .6rem 0 .25rem; }
 .publications-compact .publication-panel h4,
 .teaching-compact .course-details h3 { font: inherit; font-weight: 600; }
