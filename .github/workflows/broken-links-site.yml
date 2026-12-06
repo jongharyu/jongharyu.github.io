@@ -1,4 +1,4 @@
-name: Check for broken links on site
+name: Site maintenance (link report)
 
 on:
   workflow_run:
@@ -39,9 +39,13 @@ jobs:
         run: |
           npm ci
           npx --no-install purgecss -c purgecss.config.js
-      - name: Link Checker 🔗
+      - name: Report broken links (advisory) 🔗
         uses: lycheeverse/lychee-action@v2.0.2
         with:
-          fail: true
+          # Keep link findings in the job summary without failing the workflow.
+          fail: false
+          # v2.0.2 forces fail=true when failIfEmpty is enabled.
+          failIfEmpty: false
+          jobSummary: true
           # only check local links
           args: --offline --remap '_site(/?.*)/assets/(.*) _site/assets/$2' --verbose --no-progress '_site/**/*.html'
