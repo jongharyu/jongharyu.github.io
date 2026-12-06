@@ -18,7 +18,7 @@ html[data-theme="dark"] .repository-list {
   border-top: 1px solid var(--repository-rule);
 }
 .repository-list .repository-name {
-  margin: 0 0 .3rem;
+  margin: 0 0 0.3rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   font-size: 1rem;
   font-weight: 500;
@@ -31,7 +31,7 @@ html[data-theme="dark"] .repository-list {
 }
 .repository-list .repository-name a:hover {
   text-decoration: underline;
-  text-underline-offset: .2em;
+  text-underline-offset: 0.2em;
 }
 .repository-list .repository-name a:focus-visible {
   outline: 2px solid var(--repository-link);
@@ -46,15 +46,15 @@ html[data-theme="dark"] .repository-list {
 
 .repository-list .repository-paper {
   display: inline-block;
-  margin-left: .3rem;
+  margin-left: 0.3rem;
   color: var(--repository-link);
-  font-size: .9375rem;
+  font-size: 0.9375rem;
   white-space: nowrap;
   text-decoration: none;
 }
 .repository-list .repository-paper:hover {
   text-decoration: underline;
-  text-underline-offset: .2em;
+  text-underline-offset: 0.2em;
 }
 .repository-list .repository-paper:focus-visible {
   outline: 2px solid var(--repository-link);
