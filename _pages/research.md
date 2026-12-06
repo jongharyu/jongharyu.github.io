@@ -16,7 +16,7 @@ children:
     permalink: /talks/
 topics:
   - label: Spectral learning
-    url: /research/neural-spectral-methods/
+    url: /research/spectral-learning/
     color: operators
     question: Which features of a trajectory capture the slow motions of a molecule?
   - label: Modeling and sampling
@@ -38,7 +38,7 @@ I develop and analyze algorithms for high-dimensional systems. I often start wit
     <img src="{{ '/assets/img/research/chignolin-compactness.svg' | relative_url }}" width="800" height="245" alt="Chignolin backbone structures above the corresponding times on a trace of backbone size. A more extended chain has a larger radius.">
   </picture>
   <figcaption class="research-caption">
-    <strong>Chignolin over 100 nanoseconds.</strong> The curve measures how spread out its backbone is. In our <a href="{{ '/assets/pdf/neurips2025a.pdf' | relative_url }}#page=30">Koopman study</a>, we found that a single coordinate learned from molecular trajectories tracked this change in compactness.
+    <strong>Chignolin over 100 nanoseconds.</strong> The curve measures how spread out its backbone is. In our <a href="{{ '/assets/pdf/papers/neurips2025a.pdf' | relative_url }}#page=30">Koopman study</a>, we found that a single coordinate learned from molecular trajectories tracked this change in compactness.
     <span class="caption-source"><a href="https://doi.org/10.5281/zenodo.10681926">Data from Marshall, Raddi &amp; Voelz</a></span>
   </figcaption>
 </figure>

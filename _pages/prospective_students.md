@@ -13,7 +13,7 @@ My goal as an advisor is to help students identify meaningful questions and beco
 
 ## research fit
 
-My current research spans [spectral operator learning](/research/neural-spectral-methods/), [probabilistic and generative modeling](/research/probabilistic-modeling/), and [uncertainty quantification](/research/uncertainty-quantification/).
+My current research spans [spectral operator learning](/research/spectral-learning/), [probabilistic and generative modeling](/research/probabilistic-modeling/), and [uncertainty quantification](/research/uncertainty-quantification/).
 
 Explore my [research overview](/research/) and [papers](/publications/) to see how your interests connect.
 

@@ -51,12 +51,12 @@ _styles: |
     </div>
     <figure class="generation-figure">
       <img width="576" height="576" src="{{ '/assets/img/research/smt-interpolation.png' | relative_url }}" alt="Nine rows of generated ImageNet images. Each row varies smoothly between two noise inputs while keeping the image class fixed.">
-      <figcaption class="research-caption"><strong>One-step ImageNet generation.</strong> Each row interpolates between two noise inputs within one class. <span class="caption-source"><a href="{{ '/assets/pdf/icml2025a.pdf' | relative_url }}#page=24">Figure 6</a></span></figcaption>
+      <figcaption class="research-caption"><strong>One-step ImageNet generation.</strong> Each row interpolates between two noise inputs within one class. <span class="caption-source"><a href="{{ '/assets/pdf/papers/icml2025a.pdf' | relative_url }}#page=24">Figure 6</a></span></figcaption>
     </figure>
   </div>
 
   <div class="posterior">
     <h2>Posterior sampling</h2>
-    <p>Sampling can also be a way to make a decision. In early work on communication, we studied randomized decoding by sampling a message from its posterior. We analyzed how rejection sampling and Markov chain Monte Carlo trade computational cost for decoding accuracy. <a href="{{ '/assets/pdf/allerton2018.pdf' | relative_url }}">Monte Carlo decoding</a></p>
+    <p>Sampling can also be a way to make a decision. In early work on communication, we studied randomized decoding by sampling a message from its posterior. We analyzed how rejection sampling and Markov chain Monte Carlo trade computational cost for decoding accuracy. <a href="{{ '/assets/pdf/papers/allerton2018.pdf' | relative_url }}">Monte Carlo decoding</a></p>
   </div>
 </div>

@@ -280,7 +280,7 @@ Similar to Google Search Console but for Bing search:
    ```bibtex
    @article{mykey,
      # ... other fields ...
-     pdf={my-paper.pdf}  # File at assets/pdf/my-paper.pdf
+     pdf={papers/my-paper.pdf}  # File at assets/pdf/papers/my-paper.pdf
    }
    ```
 

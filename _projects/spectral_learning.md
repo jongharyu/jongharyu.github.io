@@ -32,7 +32,7 @@ _styles: |
     </div>
     <figure>
       <img width="452" height="258" src="{{ '/assets/img/research/hydrogen-modes.svg' | relative_url }}" alt="Learned and analytical wavefunctions for two-dimensional hydrogen, showing a central peak, two lobes, and four lobes.">
-      <figcaption class="research-caption"><strong>Two-dimensional hydrogen.</strong> Learned and analytical wavefunctions, aligned within each energy level. <span class="caption-source"><a href="{{ '/assets/pdf/icml2024a.pdf' | relative_url }}#page=7">Full figure</a></span></figcaption>
+      <figcaption class="research-caption"><strong>Two-dimensional hydrogen.</strong> Learned and analytical wavefunctions, aligned within each energy level. <span class="caption-source"><a href="{{ '/assets/pdf/papers/icml2024a.pdf' | relative_url }}#page=7">Full figure</a></span></figcaption>
     </figure>
     <div class="secondary">
       <h3><a href="https://arxiv.org/abs/2510.21952">NestedOMM</a></h3>

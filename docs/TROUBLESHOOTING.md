@@ -277,7 +277,7 @@ docker compose run --rm web jekyll build 2>&1 | grep -i bibtex
 3. **For BibTeX PDF links:**
    ```bibtex
    @article{mykey,
-     pdf={my-paper.pdf},  % File should be at assets/pdf/my-paper.pdf
+     pdf={papers/my-paper.pdf},  % File should be at assets/pdf/papers/my-paper.pdf
    }
    ```
 
