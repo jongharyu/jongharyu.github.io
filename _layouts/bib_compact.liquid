@@ -49,7 +49,7 @@
   {% assign venue = 'Preprint' %}
 {% elsif entry.type == 'report' and entry.abbr == 'arXiv' %}
   {% assign venue = 'Preprint' %}
-{% elsif venue == nil or venue == '' %}
+{% elsif venue == null or venue == '' %}
   {% assign venue = site.scholar.type_names[entry.type] | default: entry.type %}
 {% endif %}
 {% assign publication_status = entry.publication_status | default: 'other' %}
@@ -62,7 +62,18 @@
 {% endunless %}
 {% capture search_text %}{{ entry.title }} {% for author in entry.author_array %}{{ author.first }} {{ author.last }} {% endfor %}{{ venue }} {{ entry.abbr }} {{ entry.year }} {{ entry.keywords }} {% if entry.keywords contains 'operator-learning' %}spectral learning spectral-learning{% endif %}{% endcapture %}
 {% assign has_details = false %}
-{% if entry.tldr or entry.abstract or entry.note or entry.additional_info or entry.annotation or entry.supp or entry.poster or entry.slides or entry.video or entry.blog or entry.website %}
+{% if entry.tldr
+  or entry.abstract
+  or entry.note
+  or entry.additional_info
+  or entry.annotation
+  or entry.supp
+  or entry.poster
+  or entry.slides
+  or entry.video
+  or entry.blog
+  or entry.website
+%}
   {% assign has_details = true %}
 {% endif %}
 {% if entry.award and entry.award_name %}{% assign has_details = true %}{% endif %}
@@ -71,9 +82,24 @@
 {% if doi_url != '' and doi_url != paper_url %}{% assign has_details = true %}{% endif %}
 {% if entry.url and entry.url != paper_url %}{% assign has_details = true %}{% endif %}
 
-<article class="publication-entry" id="{{ entry.key }}" data-publication-status="{{ publication_status | escape }}" data-selected="{{ entry.selected | default: false }}" data-keywords="{{ entry.keywords | default: '' | escape }}" data-search="{{ search_text | strip_html | normalize_whitespace | escape }}">
+<article
+  class="publication-entry"
+  id="{{ entry.key }}"
+  data-publication-status="{{ publication_status | escape }}"
+  data-selected="{{ entry.selected | default: false }}"
+  data-keywords="{{ entry.keywords | default: '' | escape }}"
+  data-search="{{ search_text | strip_html | normalize_whitespace | escape }}"
+>
   <h3 class="publication-title">
-    <button class="publication-title-toggle" type="button" id="publication-title-{{ entry.key }}" aria-expanded="false" aria-controls="publication-panel-{{ entry.key }}">{{ entry.title }}</button>
+    <button
+      class="publication-title-toggle"
+      type="button"
+      id="publication-title-{{ entry.key }}"
+      aria-expanded="false"
+      aria-controls="publication-panel-{{ entry.key }}"
+    >
+      {{ entry.title }}
+    </button>
   </h3>
   <div class="publication-authors">
     {%- for author in entry.author_array -%}
@@ -88,7 +114,7 @@
           {%- assign author_is_self = true -%}
         {%- endif -%}
       {%- endif -%}
-      {%- assign coauthor_url = nil -%}
+      {%- assign coauthor_url = null -%}
       {%- assign clean_last_name = author_last_name | downcase | remove_accents -%}
       {%- if site.data.coauthors[clean_last_name] -%}
         {%- for coauthor in site.data.coauthors[clean_last_name] -%}
@@ -102,16 +128,29 @@
         {%- if forloop.last %} and {% else %}, {% endif -%}
       {%- endunless -%}
       {%- if author_is_self -%}
-        <strong>{{ author.first }} {{ author_last_html }}</strong>
+        <strong>
+          {{- author.first }}
+          {{ author_last_html -}}
+        </strong>
       {%- elsif coauthor_url -%}
-        <a href="{{ coauthor_url | escape }}">{{ author.first }} {{ author_last_html }}</a>
+        <a href="{{ coauthor_url | escape }}">
+          {{- author.first }}
+          {{ author_last_html -}}
+        </a>
       {%- else -%}
-        {{- author.first }} {{ author_last_html -}}
+        {{- author.first }}
+        {{ author_last_html -}}
       {%- endif -%}
     {%- endfor -%}
   </div>
   <div class="publication-venue">
-    <span class="publication-venue-name">{{ venue }}</span>{% if entry.year %}, {{ entry.year }}{% endif %}{% if entry.award_name %} <span class="publication-award">· {{ entry.award_name }}</span>{% elsif entry.award %} <span class="publication-award">· {{ entry.award }}</span>{% endif %}
+    <span class="publication-venue-name">{{ venue }}</span>
+    {%- if entry.year %}, {{ entry.year }}{% endif -%}
+    {%- if entry.award_name %}
+      <span class="publication-award">· {{ entry.award_name }}</span>
+    {%- elsif entry.award %}
+      <span class="publication-award">· {{ entry.award }}</span>
+    {%- endif %}
   </div>
 
   <div class="publication-panel" id="publication-panel-{{ entry.key }}" hidden>
@@ -163,7 +202,9 @@
         {% if entry.note %}{{ entry.note | markdownify }}{% endif %}
         {% if entry.additional_info %}{{ entry.additional_info | markdownify }}{% endif %}
         {% if entry.annotation %}{{ entry.annotation | markdownify }}{% endif %}
-        {% if entry.award and entry.award_name %}<p>{{ entry.award_name }}: {{ entry.award }}</p>{% endif %}
+        {% if entry.award and entry.award_name %}
+          <p>{{ entry.award_name }}: {{ entry.award }}</p>
+        {% endif %}
       </div>
     {% endif %}
     {% unless paper_url != '' or entry.code or has_details %}

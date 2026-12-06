@@ -56,6 +56,7 @@ math: true
     </label>
     <span id="publication-search-status" role="status" aria-live="polite" aria-atomic="true"></span>
     <button type="button" id="publication-reset" hidden>Clear filters</button>
+
   </div>
 
   <p class="publication-authorship-note">* Equal contributions. † Alphabetical author order.</p>

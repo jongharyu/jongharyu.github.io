@@ -13,26 +13,44 @@ html[data-theme="dark"] {
 .teaching-compact .course-details,
 .talks-list .talk-history[open] .talk-appearances {
   box-sizing: border-box;
-  padding: .875rem 1rem;
+  padding: 0.875rem 1rem;
   border: 1px solid var(--detail-border);
   border-radius: 4px;
   background: var(--detail-bg);
   color: var(--global-text-color);
   font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
-  font-size: .875rem;
+  font-size: 0.875rem;
   font-weight: 400;
   line-height: 1.65;
   overflow-wrap: anywhere;
 }
-.post .home-bio-content > :last-child { margin-bottom: 0; }
-.news .news-acceptance .paper-details { margin: .6rem 0 .25rem; }
+.post .home-bio-content > :last-child {
+  margin-bottom: 0;
+}
+.news .news-acceptance .paper-details {
+  margin: 0.6rem 0 0.25rem;
+}
 .publications-compact .publication-panel h4,
-.teaching-compact .course-details h3 { font: inherit; font-weight: 600; }
-.publications-compact .publication-panel { font-size: .8125rem; }
-.publications-compact .publication-resources { font-size: inherit; }
-.talks-list .talk-history[open] .talk-appearances { margin-top: .6rem; }
+.teaching-compact .course-details h3 {
+  font: inherit;
+  font-weight: 600;
+}
+.publications-compact .publication-panel {
+  font-size: 0.8125rem;
+}
+.publications-compact .publication-resources {
+  font-size: inherit;
+}
+.talks-list .talk-history[open] .talk-appearances {
+  margin-top: 0.6rem;
+}
 .talks-list .talk-history .talk-appearance,
-.talks-list .talk-history time { font-size: inherit; }
+.talks-list .talk-history time {
+  font-size: inherit;
+}
 @media (max-width: 575px) {
-  .talks-list .talk-history[open] { padding-left: 0; border-left: 0; }
+  .talks-list .talk-history[open] {
+    padding-left: 0;
+    border-left: 0;
+  }
 }

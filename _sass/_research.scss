@@ -6,24 +6,29 @@
 
 // Shared figure captions on the overview and research topic pages.
 .research-caption {
-  margin-top: .65rem;
+  margin-top: 0.65rem;
   color: #5f6368;
   font-family: inherit;
-  font-size: .875rem;
+  font-size: 0.875rem;
   font-weight: 400;
   line-height: 1.55;
   text-align: left;
 
-  html[data-theme="dark"] & { color: #b0b5bd; }
+  html[data-theme="dark"] & {
+    color: #b0b5bd;
+  }
 
-  strong { color: inherit; font-weight: 500; }
+  strong {
+    color: inherit;
+    font-weight: 500;
+  }
 
   .caption-source {
     display: block;
-    margin-top: .35rem;
+    margin-top: 0.35rem;
     color: inherit;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-    font-size: .8125rem;
+    font-size: 0.8125rem;
     line-height: 1.5;
   }
 }
@@ -40,7 +45,7 @@
 
   figcaption {
     max-width: 46rem;
-    margin-top: .8rem;
+    margin-top: 0.8rem;
   }
 }
 
@@ -59,31 +64,68 @@
 .research-method {
   min-width: 0;
 
-  &--operators { --ink: #1261dc; }
-  &--modeling { --ink: #008248; }
-  &--uncertainty { --ink: #b51c84; }
-
-  html[data-theme="dark"] & {
-    &--operators { --ink: #78aaff; }
-    &--modeling { --ink: #5ed593; }
-    &--uncertainty { --ink: #ed91cb; }
+  &--operators {
+    --ink: #1261dc;
+  }
+  &--modeling {
+    --ink: #008248;
+  }
+  &--uncertainty {
+    --ink: #b51c84;
   }
 
-  h2 { margin: 0 0 .4rem; font-size: 1.05rem; line-height: 1.4; font-weight: 500; }
-  a { color: var(--ink); }
-  p { margin: 0; font-size: 1rem; line-height: 1.45; }
+  html[data-theme="dark"] & {
+    &--operators {
+      --ink: #78aaff;
+    }
+    &--modeling {
+      --ink: #5ed593;
+    }
+    &--uncertainty {
+      --ink: #ed91cb;
+    }
+  }
+
+  h2 {
+    margin: 0 0 0.4rem;
+    font-size: 1.05rem;
+    line-height: 1.4;
+    font-weight: 500;
+  }
+  a {
+    color: var(--ink);
+  }
+  p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.45;
+  }
 }
 
-.research-method a, .folding-figure a {
+.research-method a,
+.folding-figure a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: .17em;
-  &:hover, &:focus-visible { text-decoration-thickness: 2px; }
-  &:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  text-underline-offset: 0.17em;
+  &:hover,
+  &:focus-visible {
+    text-decoration-thickness: 2px;
+  }
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
 }
 
 @media (max-width: 680px) {
-  .research-methods { grid-template-columns: 1fr; row-gap: 1rem; }
-  .research-method h2 { margin-bottom: .15rem; }
-  .folding-figure { margin: 1.3rem 0 1.6rem; }
+  .research-methods {
+    grid-template-columns: 1fr;
+    row-gap: 1rem;
+  }
+  .research-method h2 {
+    margin-bottom: 0.15rem;
+  }
+  .folding-figure {
+    margin: 1.3rem 0 1.6rem;
+  }
 }

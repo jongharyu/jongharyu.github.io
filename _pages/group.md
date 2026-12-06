@@ -15,4 +15,5 @@ nav: false
 </ul>
 
 ---
+
 Interested in joining? See [information for prospective students]({{ '/prospective-students/' | relative_url }}).

@@ -1,16 +1,16 @@
 github_users:
-- jongharyu
+  - jongharyu
 repo_description_lines_max: 2
 github_repos:
-- jongharyu/neural-svd
-- MinchanJeong/NestedLoRA-VMC
-- tkj516/score-of-mixture-training
-- maohaos2/edl-mirage
-- jongharyu/confidence-sequence-via-gambling
-- jongharyu/wyner-model
-- jongharyu/split-knn-rules
-- jongharyu/knn-functional-estimation
-- jongharyu/olo-with-side-information
+  - jongharyu/neural-svd
+  - MinchanJeong/NestedLoRA-VMC
+  - tkj516/score-of-mixture-training
+  - maohaos2/edl-mirage
+  - jongharyu/confidence-sequence-via-gambling
+  - jongharyu/wyner-model
+  - jongharyu/split-knn-rules
+  - jongharyu/knn-functional-estimation
+  - jongharyu/olo-with-side-information
 # Optional descriptions; keep repository paths in github_repos above.
 repo_descriptions:
   jongharyu/neural-svd: Neural spectral decomposition with NestedLoRA and NestedOMM.
@@ -25,47 +25,47 @@ repo_descriptions:
 # Corresponding papers. Keys are the BibTeX keys in _bibliography/papers.bib.
 repo_papers:
   jongharyu/neural-svd:
-  - key: Ryu--Xu--Erol--Bu--Zheng--Wornell2024
-    venue: ICML 2024
-    title: Operator SVD with Neural Networks via Nested Low-Rank Approximation
-  - key: Ryu--Zhou--Wornell2025
-    venue: NeurIPS 2025
-    title: Revisiting Orbital Minimization Method for Neural Operator Decomposition
+    - key: Ryu--Xu--Erol--Bu--Zheng--Wornell2024
+      venue: ICML 2024
+      title: Operator SVD with Neural Networks via Nested Low-Rank Approximation
+    - key: Ryu--Zhou--Wornell2025
+      venue: NeurIPS 2025
+      title: Revisiting Orbital Minimization Method for Neural Operator Decomposition
   MinchanJeong/NestedLoRA-VMC:
-  - key: Jeong--Ryu--Yun--Wornell2026
-    venue: NeurIPS 2026
-    title: Variational Monte Carlo for Quantum Excited States via Nested Low-Rank Approximation
+    - key: Jeong--Ryu--Yun--Wornell2026
+      venue: NeurIPS 2026
+      title: Variational Monte Carlo for Quantum Excited States via Nested Low-Rank Approximation
   tkj516/score-of-mixture-training:
-  - key: Jayashankar--Ryu--Wornell2025
-    venue: ICML 2025
-    title: 'Score-of-Mixture Training: Training One-Step Generative Models Made Simple'
+    - key: Jayashankar--Ryu--Wornell2025
+      venue: ICML 2025
+      title: "Score-of-Mixture Training: Training One-Step Generative Models Made Simple"
   maohaos2/edl-mirage:
-  - key: Shen--Ryu--Ghosh--Bu--Sattigeri--Das--Wornell2024
-    venue: NeurIPS 2024
-    title: Are Uncertainty Quantification Capabilities of Evidential Deep Learning a Mirage?
+    - key: Shen--Ryu--Ghosh--Bu--Sattigeri--Das--Wornell2024
+      venue: NeurIPS 2024
+      title: Are Uncertainty Quantification Capabilities of Evidential Deep Learning a Mirage?
   jongharyu/confidence-sequence-via-gambling:
-  - key: Ryu--Bhatt2024
-    venue: IEEE TransIT 2024
-    title: On Confidence Sequences for Bounded Random Processes via Universal Gambling Strategies
-  - key: Ryu--Wornell2024
-    venue: ICML 2024
-    title: Gambling-Based Confidence Sequences for Bounded Random Vectors
-  - key: Ryu--Kwon--Koppe--Jun2025
-    venue: COLT 2025
-    title: 'Improved Offline Contextual Bandits with Second-Order Bounds: Betting and Freezing'
+    - key: Ryu--Bhatt2024
+      venue: IEEE TransIT 2024
+      title: On Confidence Sequences for Bounded Random Processes via Universal Gambling Strategies
+    - key: Ryu--Wornell2024
+      venue: ICML 2024
+      title: Gambling-Based Confidence Sequences for Bounded Random Vectors
+    - key: Ryu--Kwon--Koppe--Jun2025
+      venue: COLT 2025
+      title: "Improved Offline Contextual Bandits with Second-Order Bounds: Betting and Freezing"
   jongharyu/wyner-model:
-  - key: Ryu--Choi--Kim--El-Khamy--Lee2022
-    venue: Preprint 2022
-    title: Learning with Succinct Common Representation with Wyner’s Common Information
+    - key: Ryu--Choi--Kim--El-Khamy--Lee2022
+      venue: Preprint 2022
+      title: Learning with Succinct Common Representation with Wyner’s Common Information
   jongharyu/split-knn-rules:
-  - key: Ryu--Kim2021
-    venue: Preprint 2022
-    title: Minimax Optimal Algorithms with Fixed-k-Nearest Neighbors
+    - key: Ryu--Kim2021
+      venue: Preprint 2022
+      title: Minimax Optimal Algorithms with Fixed-k-Nearest Neighbors
   jongharyu/knn-functional-estimation:
-  - key: Ryu--Ganguly--Kim--Noh--Lee2018
-    venue: IEEE TransIT 2022
-    title: Nearest neighbor density functional estimation from inverse Laplace transform
+    - key: Ryu--Ganguly--Kim--Noh--Lee2018
+      venue: IEEE TransIT 2022
+      title: Nearest neighbor density functional estimation from inverse Laplace transform
   jongharyu/olo-with-side-information:
-  - key: Ryu--Bhatt--Kim2022
-    venue: AISTATS 2022
-    title: Parameter-Free Online Linear Optimization with Side Information via Universal Coin Betting
+    - key: Ryu--Bhatt--Kim2022
+      venue: AISTATS 2022
+      title: Parameter-Free Online Linear Optimization with Side Information via Universal Coin Betting

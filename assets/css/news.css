@@ -18,7 +18,7 @@ html[data-theme="dark"] .news {
 .news a {
   color: var(--global-hover-color);
   text-decoration: underline;
-  text-underline-offset: .15em;
+  text-underline-offset: 0.15em;
 }
 .news :is(a, summary):focus-visible {
   outline: 2px solid currentColor;
