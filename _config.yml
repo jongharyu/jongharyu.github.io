@@ -364,7 +364,7 @@ scholar:
   source: /_bibliography/
   bibliography: papers.bib
   bibliography_template: bib
-  bibtex_filters: [BibTeXMath, smallcaps, superscript]
+  bibtex_filters: [italics, BibTeXMath, smallcaps, superscript]
 
   replace_strings: true
   join_strings: true

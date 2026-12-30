@@ -38,7 +38,7 @@ repo_papers:
   tkj516/score-of-mixture-training:
     - key: Jayashankar--Ryu--Wornell2025
       venue: ICML 2025
-      title: "Score-of-Mixture Training: Training One-Step Generative Models Made Simple"
+      title: "Score-of-Mixture Training: One-Step Generative Model Training Made Simple via Score Estimation of Mixture Distributions"
   maohaos2/edl-mirage:
     - key: Shen--Ryu--Ghosh--Bu--Sattigeri--Das--Wornell2024
       venue: NeurIPS 2024
@@ -56,7 +56,7 @@ repo_papers:
   jongharyu/wyner-model:
     - key: Ryu--Choi--Kim--El-Khamy--Lee2022
       venue: Preprint 2022
-      title: Learning with Succinct Common Representation with Wyner’s Common Information
+      title: Learning with Succinct Common Representation Based on Wyner’s Common Information
   jongharyu/split-knn-rules:
     - key: Ryu--Kim2021
       venue: Preprint 2022
